@@ -3,23 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christine Khomyk Wild</title>
+    <title>Portfolio — Christine Khomyk Wild</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/styles/styles.css">
-    <link rel="stylesheet" href="./src/styles/home.css">
+    <link rel="stylesheet" href="./src/styles/portfolio.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        /* ── TRIPTYCH OVERLAY (wildlife colours) ── */
+        .triptych-overlay {
+            position:fixed;inset:0;z-index:2000;
+            display:flex;
+            transition:opacity .7s ease,transform .7s ease;
+        }
+        .triptych-overlay.dismissed {
+            opacity:0;transform:scale(1.03);pointer-events:none;
+        }
+        body.triptych-active nav,
+        body.triptych-active .hamburger,
+        body.triptych-active .overlay-label {
+            display:none !important;
+        }
 
+        .tp {
+            position:relative;height:100%;flex:1;overflow:hidden;
+            cursor:pointer;
+            transition:flex .75s cubic-bezier(.77,0,.175,1);
+            border-right:1px solid rgba(212,167,106,.2);
+        }
+        .tp:last-child{border-right:none;}
+        .tp:hover{flex:1.7;}
+        .triptych-overlay:has(.tp:hover) .tp:not(:hover){flex:0.2;}
+        .triptych-overlay:has(.tp.expanding) .tp:not(.expanding){
+            flex:0!important;opacity:0;transition:flex .4s ease,opacity .3s ease;
+        }
+        .tp.expanding{flex:1!important;}
+
+        .tp-1,.tp-2,.tp-3{background:#3A4B3A;}
+
+        .tp-ghost{
+            position:absolute;font-family:"Cormorant Garamond",serif;font-weight:300;
+            font-size:clamp(14rem,22vw,20rem);
+            color:rgba(212,167,106,.04);line-height:1;letter-spacing:-.04em;
+            pointer-events:none;user-select:none;
+            top:45%;transform:translateY(-50%);right:-.04em;
+        }
+        .tp-content{
+            position:absolute;inset:0;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            text-align:center;padding:2rem;
+        }
+        .tp-index{
+            font-size:.46rem;letter-spacing:.5em;text-transform:uppercase;
+            color:rgba(255,252,247,.7);margin-bottom:1.2rem;
+            opacity:0;transform:translateY(8px);
+            transition:opacity .45s,transform .45s;transition-delay:.05s;
+        }
+        .tp-title{
+            font-family:"Cormorant Garamond",serif;font-weight:300;
+            font-size:clamp(2.5rem,5vw,5rem);line-height:.9;letter-spacing:-.02em;
+            color:#FFFCF7 !important;
+            opacity:0;transform:translateY(12px);
+            transition:opacity .45s .1s,transform .45s .1s;
+        }
+        .tp-rule{
+            width:1px;height:0;background:#D4A76A;margin:1.5rem auto;
+            transition:height .45s .15s;
+        }
+        .tp-sub{font-family:"Montserrat",sans-serif;font-style:italic;font-weight:300;font-size:1.2rem;color:#D4A76A;max-width:320px;line-height:1.8;opacity:0;transform:translateY(8px);transition:opacity .4s .2s,transform .4s .2s;}
+        .tp-cta{
+            margin-top:1.8rem;
+            display:inline-flex;align-items:center;gap:.9rem;
+            font-size:.5rem;letter-spacing:.38em;text-transform:uppercase;color:#FFFCF7;
+            opacity:0;transform:translateY(8px);
+            transition:opacity .4s .25s,transform .4s .25s;
+        }
+        .tp-cta .ln{width:28px;height:1px;background:#D4A76A;position:relative;transition:width .3s;}
+        .tp-cta .ln::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid #D4A76A;border-right:1px solid #D4A76A;transform:rotate(45deg);}
+        .tp:hover .tp-index,.tp:hover .tp-title,.tp:hover .tp-sub,.tp:hover .tp-cta{opacity:1;transform:translateY(0);}
+        .tp:hover .tp-rule{height:44px;}
+        .tp-idle{
+            position:absolute;bottom:3.5rem;left:0;right:0;text-align:center;
+            font-family:"Cormorant Garamond",serif;font-weight:300;
+            font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.08em;
+            color:#FFFCF7;transition:opacity .35s;
+        }
+        .tp:hover .tp-idle{opacity:0;}
+        .tp-hint{
+            position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+            font-size:.42rem;letter-spacing:.42em;text-transform:uppercase;
+            color:rgba(255,252,247,.5);z-index:2001;pointer-events:none;
+            transition:opacity .4s;
+        }
+        .triptych-overlay:has(.tp:hover) ~ .tp-hint{opacity:0;}
+        .tp-hint.hidden{opacity:0;}
+
+        /* ── MINI NAV ── */
+        .mini-nav{
+            position:fixed;top:48px;left:0;right:0;z-index:90;
+            background:rgba(255,252,247,.97);
+            border-bottom:1px solid rgba(174,122,81,.15);
+            display:flex;align-items:center;justify-content:center;gap:3rem;
+            height:40px;
+            opacity:0;transform:translateY(-40px);
+            transition:opacity .5s ease,transform .5s ease;
+            pointer-events:none;
+        }
+        .mini-nav.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+        .mini-nav a{
+            color:#7A5C0A !important;
+            font-size:0.85rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;
+            text-decoration:none;transition:color .2s;
+            font-family:var(--font-body);
+        }
+        .mini-nav a:hover,.mini-nav a.active{color:#3A4B3A !important;}
+    
+        #lands-of-the-rising-wild,#where-humanity-began,#eye-to-eye{scroll-margin-top:88px;}
+        .portfolio-section-header{display:flex;align-items:flex-end;justify-content:space-between;padding:3rem 5% 2rem;border-bottom:1px solid rgba(58,75,58,.08);}
+        .portfolio-section-label{font-size:.46rem;letter-spacing:.52em;text-transform:uppercase;color:#7A5C0A;margin-bottom:.6rem;}
+        .portfolio-section-title{font-family:var(--font-display);font-weight:300;font-size:clamp(2rem,5vw,4rem);color:var(--forest);line-height:.9;}
+        .portfolio-section-sub{font-family:"Montserrat",sans-serif;font-style:italic;font-weight:300;font-size:1.2rem;color:#AE7A51;margin-top:.8rem;line-height:1.8;}
+        .portfolio-section-num{font-family:var(--font-display);font-weight:300;font-size:5rem;color:rgba(122,92,10,.06);line-height:1;}
+        .portfolio-divider{display:flex;align-items:center;gap:2rem;padding:2rem 5%;}
+
+        /* ── LIGHTBOX ── */
+        .lightbox-overlay{display:none;position:fixed;inset:0;background:rgba(36,31,28,.96);z-index:3000;padding:2rem;overflow-y:auto;}
+        .lightbox-overlay.active{display:flex;align-items:center;justify-content:center;animation:lbFade .3s ease;}
+        @keyframes lbFade{from{opacity:0;}to{opacity:1;}}
+        .lightbox-inner{max-width:1400px;width:100%;display:flex;gap:3rem;align-items:center;}
+        .lightbox-img-wrap{flex:1.5;} .lightbox-img-wrap img{width:100%;height:auto;max-height:85vh;object-fit:contain;}
+        .lightbox-info{flex:1;color:var(--cream);}
+        .lightbox-info h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--cream);margin-bottom:1rem;}
+        .lb-meta{font-size:.75rem;color:var(--golden);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem;}
+        .lb-desc{font-size:.9rem;line-height:1.9;color:var(--sand);margin-bottom:1.5rem;font-weight:300;}
+        .lb-tech{border-top:1px solid rgba(212,167,106,.15);padding-top:1.5rem;}
+        .lb-tech h3{font-family:var(--font-display);font-size:1.2rem;font-weight:300;color:var(--cream);margin-bottom:.8rem;}
+        .lb-tech ul{list-style:none;padding:0;}
+        .lb-tech li{font-size:.8rem;color:var(--sand);margin-bottom:.5rem;padding-left:1rem;position:relative;}
+        .lb-tech li::before{content:"—";position:absolute;left:0;color:var(--golden);}
+        .lightbox-close{position:fixed;top:1.5rem;right:1.5rem;width:44px;height:44px;border:1px solid rgba(212,167,106,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.5rem;color:var(--cream);transition:all .3s;z-index:3001;}
+        .lightbox-close:hover{background:var(--golden);border-color:var(--golden);}
+        .lightbox-prev,.lightbox-next{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid rgba(212,167,106,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.5rem;color:var(--cream);transition:all .3s;z-index:3001;}
+        .lightbox-prev:hover,.lightbox-next:hover{background:var(--golden);border-color:var(--golden);}
+        .lightbox-prev{left:1.5rem;} .lightbox-next{right:1.5rem;}
+        /* Gallery items need cursor */
+        .gallery-item{cursor:pointer;}
+
+        </style>
 </head>
-<body>
-    <div id="app"></div>
-    <!-- Development -->
-    <!-- <script type="module" src="./dist/index.js"></script> -->
-    <!-- Staging -->
-    <script type="module" src="./src/index.ts"></script>
+<body class="triptych-active">
 
-       <input type="checkbox" id="nav-toggle">
+<!-- TRIPTYCH -->
+<div class="triptych-overlay" id="triptych">
+    <div class="tp tp-1" onclick="selectCollection('lands-of-the-rising-wild',this)">
+        <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.38),rgba(0,0,0,0.38)),url('/CloudedLeopardSmiling.jpg') center/cover;"></div>
+        <div class="tp-ghost">I</div>
+        <div class="tp-content">
+            <div class="tp-index">Collection 01</div>
+            <h2 class="tp-title">Lands of the<br>Rising Wild</h2>
+            <div class="tp-rule"></div>
+            <p class="tp-sub">Asia — where ancient wilderness and mythical animals still roam.</p>
+            <span class="tp-cta">Enter <span class="ln"></span></span>
+        </div>
+        <div class="tp-idle">Lands of the Rising Wild</div>
+    </div>
+    <div class="tp tp-2" onclick="selectCollection('where-humanity-began',this)">
+        <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.38),rgba(0,0,0,0.38)),url('/PatasMonkey2.jpg') center/cover;"></div>
+        <div class="tp-ghost">II</div>
+        <div class="tp-content">
+            <div class="tp-index">Collection 02</div>
+            <h2 class="tp-title">Where Humanity<br>Began</h2>
+            <div class="tp-rule"></div>
+            <p class="tp-sub">Africa — the cradle of life and the wildlife that shaped us.</p>
+            <span class="tp-cta">Enter <span class="ln"></span></span>
+        </div>
+        <div class="tp-idle">Where Humanity Began</div>
+    </div>
+    <div class="tp tp-3" onclick="selectCollection('eye-to-eye',this)">
+        <div style="position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0.38),rgba(0,0,0,0.38)),url('/RingTailedLemurSitting.jpg') center/cover;"></div>
+        <div class="tp-ghost">III</div>
+        <div class="tp-content">
+            <div class="tp-index">Collection 03</div>
+            <h2 class="tp-title">Eye To Eye</h2>
+            <div class="tp-rule"></div>
+            <p class="tp-sub">Intimate encounters — where the wild meets the lens.</p>
+            <span class="tp-cta">Enter <span class="ln"></span></span>
+        </div>
+        <div class="tp-idle">Eye To Eye</div>
+    </div>
+</div>
+<div class="tp-hint" id="tp-hint">Hover to explore</div>
+
+<input type="checkbox" id="nav-toggle">
 <label class="hamburger" for="nav-toggle" aria-label="Toggle menu">
   <span></span>
   <span></span>
@@ -64,7 +240,7 @@
                 <a href="./wildlife_contact.html#mentoring">Photography Mentoring</a>
             </div>
     </div>
-    <a href="./cars_index.html">Automotive</a>
+    <a href="./cars_index.html">&#x2197; Automotive</a>
     <a href="https://instagram.com/christinekhomyk.wild" target="_blank">
         <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="22px" height="22px" viewBox="0 0 256 256" xml:space="preserve">
             <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
@@ -92,7 +268,7 @@
                     </div>
                 </li>
                 <li class="nav-item">
-                    <a href="./wildlife_portfolio.html" class="dropdown-toggle">Portfolio</a>
+                    <a href="./wildlife_portfolio.html" class="dropdown-toggle active">Portfolio</a>
                     <div class="dropdown-backdrop"></div>
                     <div class="dropdown-menu">
                         <a href="./wildlife_portfolio.html#lands-of-the-rising-wild">Lands of the Rising Wild</a>
@@ -134,135 +310,685 @@
         </div>
     </nav>
 
+<!-- MINI NAV -->
+<div class="mini-nav" id="mini-nav">
+    <a href="#lands-of-the-rising-wild" data-section="lands-of-the-rising-wild">Lands of the Rising Wild</a>
+    <a href="#where-humanity-began" data-section="where-humanity-began">Where Humanity Began</a>
+    <a href="#eye-to-eye" data-section="eye-to-eye">Eye To Eye</a>
+</div>
 
-    <!-- Text Overlay (slides away on scroll) -->
-    <div class="hero-text-overlay" id="heroTextOverlay">
-        <div class="hero-content">
-            <div class="hero-content-text-only">
-            <h1>Wildlife Photography</h1>
-            <p class="subtitle">Capturing the Soul of the Wild</p>
+<!-- GALLERY 1: Lands of the Rising Wild -->
+<section id="lands-of-the-rising-wild" style="padding-top:88px;">
+    <div class="portfolio-section-header">
+        <div>
+            <p class="portfolio-section-label">Collection 01 &mdash; Asia</p>
+            <h2 class="portfolio-section-title">Lands of the Rising Wild</h2>
+            <p class="portfolio-section-sub">Where ancient wilderness and mythical animals still roam.</p>
+        </div>
+        <div class="portfolio-section-num">I</div>
+    </div>
+    <div class="gallery-grid" style="padding:0 3%;">
+            <div class="gallery-item"
+                 data-src="/CloudedLeopardSmiling.jpg"
+                 data-title="The Grin"
+                 data-meta="CLOUDED LEOPARD"
+                 data-description="A clouded leopard caught mid-expression, so it looks like it&#x27;s smiling. They&#x27;re shy, largely tree-dwelling cats, which makes a relaxed moment like this one worth holding on to."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/CloudedLeopardSmiling.jpg" alt="The Grin">
+                <div class="hover-overlay"><span>View</span></div>
             </div>
-            <a href="./wildlife_portfolio.html" class="cta-button">View Portfolio</a>
+            <div class="gallery-item"
+                 data-src="/KiriSidePortrait.jpg"
+                 data-title="Red Eye"
+                 data-meta="HORNBILL • 2025"
+                 data-description="A hornbill in profile, its huge ridged casque and bare red skin around the eye set against a soft green background. A face like this has so much character once you get close enough to see the detail."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L IS USM|70mm · f/5.6 · 1/400 s · ISO 2500"
+                 onclick="lbOpen(this)">
+                <img src="/KiriSidePortrait.jpg" alt="Red Eye">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PigTailMacaqueLooking.jpg"
+                 data-title="Curiosity"
+                 data-meta="PIG-TAILED MACAQUE"
+                 data-description="A pig-tailed macaque clinging to a tree trunk and looking back toward the camera. Macaques are quick and expressive, so a calm moment like this is exactly the kind I&#x27;m waiting for."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PigTailMacaqueLooking.jpg" alt="Curiosity">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/SilverLangurBaby.jpg"
+                 data-title="Small Wonder"
+                 data-meta="SILVER LANGUR"
+                 data-description="A baby silver langur tucked into the thick grey fur of an adult, looking out with big amber eyes. Young langurs have some of the most expressive faces in the forest."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/SilverLangurBaby.jpg" alt="Small Wonder">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/CloudedLeopardPooping.jpg"
+                 data-title="Candid Moment"
+                 data-meta="CLOUDED LEOPARD"
+                 data-description="Wildlife photography isn&#x27;t always glamorous, and this is a clouded leopard just doing what every animal has to do. I kept it because it&#x27;s honest and a little bit funny."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/CloudedLeopardPooping.jpg" alt="Candid Moment">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/TigerGoingInWater.jpg"
+                 data-title="The Crossing"
+                 data-meta="TIGER • 2026"
+                 data-description="A tiger stepping into shallow water, front paw reaching forward and eyes on the camera. A shutter speed of 1/2000 s freezes the movement, so every stripe stays sharp."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L IS USM|200mm · f/2.8 · 1/2000 s · ISO 320"
+                 onclick="lbOpen(this)">
+                <img src="/TigerGoingInWater.jpg" alt="The Crossing">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/LeopardStaring.jpg"
+                 data-title="The Stare"
+                 data-meta="LEOPARD"
+                 data-description="A leopard fixing its stare on the lens, its pale blue eyes unblinking and completely in control of the moment. Eye contact like this makes you forget to breathe for a second."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/LeopardStaring.jpg" alt="The Stare">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PigTailMacaqueBabyScratching.jpg"
+                 data-title="A Good Scratch"
+                 data-meta="PIG-TAILED MACAQUE"
+                 data-description="A baby pig-tailed macaque in the middle of a good scratch, exactly the kind of small, everyday behaviour I love to catch. No posing, no performance, just a young macaque being a young macaque."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PigTailMacaqueBabyScratching.jpg" alt="A Good Scratch">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/ElephantsPlaying.jpg"
+                 data-title="At Play"
+                 data-meta="ELEPHANTS"
+                 data-description="Elephants playing together, which is far more energetic than most people expect from animals this size. Moments like this show how social and playful they are."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/ElephantsPlaying.jpg" alt="At Play">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/RedPandaHanging.jpg"
+                 data-title="Hanging Around"
+                 data-meta="RED PANDA"
+                 data-description="A red panda draped along a branch like it has all the time in the world. They&#x27;re built for life in the trees, with a long bushy tail for balance, so this is just an ordinary day for them."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/RedPandaHanging.jpg" alt="Hanging Around">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/DuskyLeafMonkeySitting.jpg"
+                 data-title="Taking a Seat"
+                 data-meta="DUSKY LEAF MONKEY"
+                 data-description="A dusky leaf monkey sitting still among the bamboo and watching the world go by. The pale markings around its eyes and mouth give it a permanently thoughtful look."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/DuskyLeafMonkeySitting.jpg" alt="Taking a Seat">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PeacockFemaleWalking.jpg"
+                 data-title="Quiet Shimmer"
+                 data-meta="PEAHEN"
+                 data-description="A peahen walking through dry grass, her tall crest and blue-green neck shimmering in the light. She has no train, but she doesn&#x27;t need one."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PeacockFemaleWalking.jpg" alt="Quiet Shimmer">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/TigerBehindTree.jpg"
+                 data-title="Hidden"
+                 data-meta="TIGER • 2026"
+                 data-description="A tiger standing in dry grass and bare branches, its stripes breaking up its outline so well that you could almost miss it. Keeping the animal small in the frame shows how easily it disappears into its surroundings."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L IS USM|200mm · f/5 · 1/2000 s · ISO 2000"
+                 onclick="lbOpen(this)">
+                <img src="/TigerBehindTree.jpg" alt="Hidden">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Pangolin.jpg"
+                 data-title="The Rare One"
+                 data-meta="PANGOLIN"
+                 data-description="A pangolin, one of the most heavily trafficked mammals in the world and an animal most people never get to see. Its scales are armour against predators, but they can&#x27;t protect it from us."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Pangolin.jpg" alt="The Rare One">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/CloudedLeopardSitting.jpg"
+                 data-title="Poised"
+                 data-meta="CLOUDED LEOPARD"
+                 data-description="A clouded leopard sitting calmly, relaxed but alert. It has the longest canines for its size of any living cat and is built for climbing and ambush, and that quiet confidence shows even when it&#x27;s still."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/CloudedLeopardSitting.jpg" alt="Poised">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+    </div>
+</section>
+
+<div class="portfolio-divider">
+    <div style="flex:1;height:1px;background:var(--golden);opacity:0.3;"></div>
+    <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:#7A5C0A;">Where Humanity Began</span>
+    <div style="flex:1;height:1px;background:var(--golden);opacity:0.3;"></div>
+</div>
+
+<!-- GALLERY 2: Where Humanity Began -->
+<section id="where-humanity-began">
+    <div class="portfolio-section-header">
+        <div>
+            <p class="portfolio-section-label">Collection 02 &mdash; Africa</p>
+            <h2 class="portfolio-section-title">Where Humanity Began</h2>
+            <p class="portfolio-section-sub">The cradle of life and the wildlife that shaped us.</p>
+        </div>
+        <div class="portfolio-section-num">II</div>
+    </div>
+    <div class="gallery-grid" style="padding:0 3%;">
+            <div class="gallery-item"
+                 data-src="/CheetahBothered.jpg"
+                 data-title="Do Not Disturb"
+                 data-meta="CHEETAH"
+                 data-description="A cheetah looking straight at the lens with an expression that says it would rather be left alone. The dark tear lines running from its eyes to its mouth make a cheetah&#x27;s face instantly identifiable, and here they add to the glare."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/CheetahBothered.jpg" alt="Do Not Disturb">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/LionOnGround.jpg"
+                 data-title="Off Duty"
+                 data-meta="LION"
+                 data-description="A lion lying in the dust with its eyes half closed and its mane spread across the ground. Lions spend up to twenty hours a day resting, and this one is making the most of it."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/LionOnGround.jpg" alt="Off Duty">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/LeopardOnTree.jpg"
+                 data-title="Above It All"
+                 data-meta="LEOPARD"
+                 data-description="A leopard settled in a tree, above everything else. Leopards often carry their kills up into the branches to keep them safe from scavengers, which is why you so often find them up high."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/LeopardOnTree.jpg" alt="Above It All">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Chimp1.jpg"
+                 data-title="Family Tree"
+                 data-meta="CHIMPANZEE"
+                 data-description="A chimpanzee high in a moss-covered tree, framed through a veil of leaves and looking back toward the camera. Chimpanzees share about 98% of our DNA, and eye contact with one makes that very easy to believe."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Chimp1.jpg" alt="Family Tree">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/GorillaJuvenile.jpg"
+                 data-title="Deep in Thought"
+                 data-meta="GORILLA"
+                 data-description="A young gorilla resting its chin on its forearm and gazing off into the distance, its orange-brown eyes the brightest thing in the frame. All gorillas are critically endangered, and every young one is a reminder of how much is at stake."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/GorillaJuvenile.jpg" alt="Deep in Thought">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PatasMonkeyCord.jpg"
+                 data-title="Cutting the Cord"
+                 data-meta="PATAS MONKEY"
+                 data-description="A patas monkey mother hunched on a bare limb with her newborn tucked against her belly, chewing through the umbilical cord. It&#x27;s a rare, quiet moment so early in a life, and she was completely absorbed in it."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PatasMonkeyCord.jpg" alt="Cutting the Cord">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/VelvetBaby1.jpg"
+                 data-title="Wide-Eyed"
+                 data-meta="VERVET MONKEY"
+                 data-description="A baby vervet monkey gripping thin twigs and looking straight into the lens with huge amber eyes, its fur still damp and spiky. A face this small is very hard to resist."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/VelvetBaby1.jpg" alt="Wide-Eyed">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Chimp3-topaz-sharpen-denoise-max.jpg"
+                 data-title="Little Explorer"
+                 data-meta="CHIMPANZEE"
+                 data-description="A baby chimpanzee peering out from a bright tangle of leaves, one hand gripping the branch, with an adult close behind. Young chimps spend their first years clinging to their mothers and slowly working up the courage to explore on their own."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Chimp3-topaz-sharpen-denoise-max.jpg" alt="Little Explorer">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Chimp4-topaz-sharpen-denoise.jpg"
+                 data-title="Held Close"
+                 data-meta="CHIMPANZEE"
+                 data-description="A chimpanzee mother hanging in the branches with her infant tucked tightly against her chest. Chimp babies stay close to their mothers for years, riding on her belly and later her back."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Chimp4-topaz-sharpen-denoise.jpg" alt="Held Close">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Elephant8.jpg"
+                 data-title="Standing Tall"
+                 data-meta="AFRICAN ELEPHANT"
+                 data-description="An African elephant facing the camera with its ears spread wide and tusks catching the light, a second elephant just behind it in the bush. Spreading the ears makes them look even larger, and also helps them cool down."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Elephant8.jpg" alt="Standing Tall">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Giraffe1.jpg"
+                 data-title="Head in the Sky"
+                 data-meta="GIRAFFE"
+                 data-description="A giraffe&#x27;s head and long neck against a pale sky, with acacia trees below. The patchwork coat is unique to each animal, a bit like a fingerprint."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Giraffe1.jpg" alt="Head in the Sky">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Hippo1.jpg"
+                 data-title="Hitchhikers"
+                 data-meta="HIPPO"
+                 data-description="A hippo grazing in bright green vegetation with cattle egrets perched on its back and wandering around its feet. The birds get an easy meal of insects stirred up by the hippo, and the hippo doesn&#x27;t seem to mind."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Hippo1.jpg" alt="Hitchhikers">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Pangolin6.jpg"
+                 data-title="Holding On"
+                 data-meta="PANGOLIN"
+                 data-description="A pangolin clinging to a coffee tree with a smaller one holding on beside it, red berries hanging nearby. Pangolins are the most trafficked mammals in the world, so seeing them in the wild is rare and special."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Pangolin6.jpg" alt="Holding On">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PatasMonkey2.jpg"
+                 data-title="Mother&#x27;s Embrace"
+                 data-meta="PATAS MONKEY"
+                 data-description="A patas monkey mother sitting upright on a log, her arms wrapped around her newborn. Her rusty-orange cap and long pale limbs stand out against the soft green background."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PatasMonkey2.jpg" alt="Mother&#x27;s Embrace">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Rhino2.jpg"
+                 data-title="Nose to Nose"
+                 data-meta="WHITE RHINO"
+                 data-description="A rhino calf pressing close against an adult in the shade of palm leaves. The bond between rhino mothers and calves is strong, and a calf stays by her side for years."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Rhino2.jpg" alt="Nose to Nose">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Shoebill4.jpg"
+                 data-title="Marsh Hunter"
+                 data-meta="SHOEBILL"
+                 data-description="A shoebill standing among ferns and golden grasses with its huge bill open. These patient birds hunt in swamps, standing almost motionless for long periods before striking at fish."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Shoebill4.jpg" alt="Marsh Hunter">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Shoebill6.jpg"
+                 data-title="Side Glance"
+                 data-meta="SHOEBILL"
+                 data-description="A shoebill turning its head to look back over its shoulder, its giant rounded bill and pale yellow eye filling the frame. It looks a little like a prehistoric creature, and in a sense it is: shoebills are an ancient lineage."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Shoebill6.jpg" alt="Side Glance">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Zebra2.jpg"
+                 data-title="Standing Alone"
+                 data-meta="PLAINS ZEBRA"
+                 data-description="A zebra standing in the middle of green savannah grass, facing the camera. Its stripes are unique to each animal and may help confuse predators and keep biting flies away."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Zebra2.jpg" alt="Standing Alone">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+    </div>
+</section>
+
+<div class="portfolio-divider">
+    <div style="flex:1;height:1px;background:var(--golden);opacity:0.3;"></div>
+    <span style="font-family:var(--font-body);font-size:0.55rem;letter-spacing:0.4em;text-transform:uppercase;color:#7A5C0A;">Eye To Eye</span>
+    <div style="flex:1;height:1px;background:var(--golden);opacity:0.3;"></div>
+</div>
+
+<!-- GALLERY 3: Eye To Eye -->
+<section id="eye-to-eye">
+    <div class="portfolio-section-header">
+        <div>
+            <p class="portfolio-section-label">Collection 03</p>
+            <h2 class="portfolio-section-title">Eye To Eye</h2>
+            <p class="portfolio-section-sub">Intimate encounters — where the wild meets the lens.</p>
+        </div>
+        <div class="portfolio-section-num">III</div>
+    </div>
+    <div class="gallery-grid" style="padding:0 3%;">
+            <div class="gallery-item"
+                 data-src="/Turtle2.jpg"
+                 data-title="Old Soul"
+                 data-meta="TORTOISE"
+                 data-description="A tortoise making its way across a bed of pale pebbles, photographed at its own level so the stones become the landscape. Tortoises can live for many decades, which gives even a small one an ancient feel."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Turtle2.jpg" alt="Old Soul">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Yak1.jpg"
+                 data-title="Built for the Cold"
+                 data-meta="YAK"
+                 data-description="A close-up of a yak&#x27;s eye and thick, shaggy coat. Yaks are made for life at high altitude, where the cold and thin air would stop most other animals."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Yak1.jpg" alt="Built for the Cold">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Horse2.jpg"
+                 data-title="In the Meadow"
+                 data-meta="HORSE"
+                 data-description="A horse standing in a golden meadow with a dark conifer forest behind it, small in the frame and looking toward the camera. The wide, quiet setting gives it a calm, almost painterly feel."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Horse2.jpg" alt="In the Meadow">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PandaSitting.jpg"
+                 data-title="Sitting Pretty"
+                 data-meta="GIANT PANDA"
+                 data-description="A giant panda sitting upright among red and yellow autumn leaves, completely relaxed and facing the camera. Pandas spend most of the day eating bamboo, which leaves just enough time for sitting around like this."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PandaSitting.jpg" alt="Sitting Pretty">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PolarBearRoaring.jpg"
+                 data-title="The Roar"
+                 data-meta="POLAR BEAR"
+                 data-description="A polar bear lying on wet rock with its mouth wide open in a roar. The blurred orange foreground adds warmth to a very cold-looking animal."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/PolarBearRoaring.jpg" alt="The Roar">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Wombat.jpg"
+                 data-title="Little Bulldozer"
+                 data-meta="WOMBAT"
+                 data-description="A wombat, a stocky, powerful digger that spends much of its life underground. They&#x27;re stronger than they look, and the burrows they dig end up being used by other animals too."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Wombat.jpg" alt="Little Bulldozer">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/RedPandaWalking.jpg"
+                 data-title="Easy Does It"
+                 data-meta="RED PANDA"
+                 data-description="A red panda making its way along a mossy log through the foliage, glancing toward the camera as it goes. Their rust-red fur and ringed tail are unmistakable."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/RedPandaWalking.jpg" alt="Easy Does It">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Turtle1.jpg"
+                 data-title="Slow and Steady"
+                 data-meta="TORTOISE"
+                 data-description="A tortoise plodding across white pebbles, one leg after the other and completely unbothered by the camera."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Turtle1.jpg" alt="Slow and Steady">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/SnowLeopardStanding.jpg"
+                 data-title="Ghost of the Mountains"
+                 data-meta="SNOW LEOPARD"
+                 data-description="A snow leopard standing among the greenery, its pale, rosette-covered coat and thick tail made for the cold, rocky mountains of Central Asia. They&#x27;re so elusive in the wild that they&#x27;ve earned the nickname the ghost of the mountains."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/SnowLeopardStanding.jpg" alt="Ghost of the Mountains">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/SquirrelMonkeyEating.jpg"
+                 data-title="Snack Time"
+                 data-meta="SQUIRREL MONKEY"
+                 data-description="A squirrel monkey caught mid-snack. They&#x27;re small, fast and always on the move, so a moment when one holds still long enough to eat is a gift."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/SquirrelMonkeyEating.jpg" alt="Snack Time">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Horse.jpg"
+                 data-title="Quiet Strength"
+                 data-meta="HORSE"
+                 data-description="A horse standing calm and alert in tall grass under a soft grey sky, ears pricked. There&#x27;s a quiet strength to them that I wanted to capture."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Horse.jpg" alt="Quiet Strength">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/PandaLooking.jpg"
+                 data-title="Among the Leaves"
+                 data-meta="GIANT PANDA • 2025"
+                 data-description="A giant panda sitting upright in a drift of orange autumn leaves, its gaze fixed on something just out of frame. The warm colours make the black and white of its coat stand out even more."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L IS USM|200mm · f/4.5 · 1/2000 s · ISO 12800"
+                 onclick="lbOpen(this)">
+                <img src="/PandaLooking.jpg" alt="Among the Leaves">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/Hyena 1.jpg"
+                 data-title="Gold in the Grass"
+                 data-meta="SPOTTED HYENA"
+                 data-description="A spotted hyena resting low in the grass, ears up and gaze fixed on something off to the left. Strong backlight sets its fur and every droplet in the grass glowing gold. Hyenas have a bad reputation, but spotted hyenas are skilled hunters who live in tight-knit clans."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/Hyena 1.jpg" alt="Gold in the Grass">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/LeoFace.jpg"
+                 data-title="Face to Face"
+                 data-meta="LEOPARD CUB"
+                 data-description="A leopard cub looking straight into the lens, its blue eyes and long white whiskers filling the frame. Young big cats are born with blue eyes that change colour as they grow, so this look doesn&#x27;t last long."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/LeoFace.jpg" alt="Face to Face">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/CheetahBabyPortrait.jpg"
+                 data-title="Future Sprinter"
+                 data-meta="CHEETAH CUB"
+                 data-description="A cheetah cub, already showing the dark tear lines that mark every cheetah. They grow up to be the fastest land animals on earth, and every one of them starts out this small."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/CheetahBabyPortrait.jpg" alt="Future Sprinter">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/MangooseLooking.jpg"
+                 data-title="On Watch"
+                 data-meta="MONGOOSE"
+                 data-description="Another mongoose, this time pausing to take a good look. They&#x27;re curious, social little animals, and they rarely miss anything going on around them."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/MangooseLooking.jpg" alt="On Watch">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/LeoWalking.jpg"
+                 data-title="Heading Out"
+                 data-meta="LEOPARD CUB"
+                 data-description="A leopard cub padding forward through dry leaves, its blue eyes fixed on the camera. Even at this age they move with the careful, silent walk that makes adult leopards so hard to spot."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/LeoWalking.jpg" alt="Heading Out">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-src="/RingTailedLemurSitting.jpg"
+                 data-title="Ringmaster"
+                 data-meta="RING-TAILED LEMUR"
+                 data-description="A ring-tailed lemur sitting still, its banded tail the giveaway. These lemurs are only found in Madagascar, and they&#x27;re endangered in the wild."
+                 data-tech=""
+                 onclick="lbOpen(this)">
+                <img src="/RingTailedLemurSitting.jpg" alt="Ringmaster">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+    </div>
+</section>
+
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" onclick="lbClose(event)">
+    <div class="lightbox-close" onclick="lbClose(event)">&times;</div>
+    <div class="lightbox-prev" onclick="lbNav(-1,event)">&#8249;</div>
+    <div class="lightbox-next" onclick="lbNav(1,event)">&#8250;</div>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+        <div class="lightbox-img-wrap"><img id="lb-img" src="" alt=""></div>
+        <div class="lightbox-info">
+            <h2 id="lb-title"></h2>
+            <p class="lb-meta" id="lb-meta"></p>
+            <p class="lb-desc" id="lb-desc"></p>
+            <div class="lb-tech"><h3>Technical Details</h3><ul id="lb-tech"></ul></div>
         </div>
     </div>
-    
-    <div class="scroll-indicator" id="scrollIndicator">↓</div>
-    
-    <!-- Hero Section - 3 Full Screen Images -->
-    <section class="hero-section" id="home">
-        <div class="hero-slide">
-            <div class="hero-background" style="background-image: url('/LeoFace.jpg');"></div>
-        </div>
-        
-        <div class="hero-slide">
-            <div class="hero-background" style="background-image: url('/PatasMonkey2.jpg');"></div>
-        </div>
-        
-        <div class="hero-slide">
-            <div class="hero-background" style="background-image: url('/RingTailedLemurSitting.jpg');"></div>
-        </div>
-    </section>
+</div>
 
-    <!-- Featured Work -->
-    <section class="featured" id="portfolio">
-        <div class="section-header">
-            <h2>Featured Work</h2>
-            <div class="divider"></div>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item">
-                <img src="/RedPanda1CropTight.jpg" alt="Curious Descend">
-                <div class="gallery-overlay">
-                    <h3>Curious Descend</h3>
-                    <p>CAMBRON-CASTEAU, BELGIUM • 2026</p>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="/Horse1.jpg" alt="Friendly Lunch">
-                <div class="gallery-overlay">
-                    <h3>Friendly Lunch</h3>
-                    <p>LIBUCHOVA, UKRAINE • 2026</p>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="/ServalWithRabit.jpg" alt="The Hunt">
-                <div class="gallery-overlay">
-                    <h3>The Hunt</h3>
-                    <p>CAMBRON-CASTEAU, BELGIUM • 2025</p>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="/DuckInFlowers.jpg" alt="Hidden Beauty">
-                <div class="gallery-overlay">
-                    <h3>Hidden Beauty</h3>
-                    <p>CAMBRON-CASTEAU, BELGIUM • 2025</p>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="/Nasua3.jpg" alt="Friendly Snif">
-                <div class="gallery-overlay">
-                    <h3>Friendly Snif</h3>
-                    <p>MEDENYCHI, UKRAINE • 2026</p>
-                </div>
-            </div>
-            <div class="gallery-item">
-                <img src="/BluePeackockBird.jpg" alt="Did you say I'm guilty?">
-                <div class="gallery-overlay">
-                    <h3>Did you say I'm guilty?</h3>
-                    <p>CAMBRON-CASTEAU, BELGIUM • 2026</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Links -->
-    <section class="social-section">
-        <h3>Follow My Journey</h3>
-        <div class="divider"></div>
-        <div class="social-links">
-            <a href="https://instagram.com/christinekhomyk.wild" target="_blank" class="social-link">
-                <div class="social-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="32px" height="32px" viewBox="0 0 256 256" xml:space="preserve">
-                        <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
-                            <path d="M 31.336 8.741 c -0.078 -1.71 -0.35 -2.878 -0.747 -3.9 c -0.403 -1.072 -1.036 -2.043 -1.853 -2.846 c -0.802 -0.817 -1.774 -1.45 -2.846 -1.854 c -1.022 -0.397 -2.19 -0.668 -3.9 -0.746 c -1.713 -0.078 -2.261 -0.097 -6.624 -0.097 s -4.911 0.019 -6.624 0.097 c -1.71 0.078 -2.878 0.35 -3.9 0.747 C 3.769 0.546 2.798 1.178 1.996 1.996 c -0.817 0.802 -1.45 1.773 -1.854 2.846 c -0.397 1.022 -0.668 2.19 -0.746 3.9 c -0.079 1.714 -0.097 2.261 -0.097 6.625 c 0 4.364 0.019 4.911 0.097 6.625 c 0.078 1.71 0.35 2.878 0.747 3.9 c 0.403 1.072 1.036 2.043 1.853 2.846 c 0.802 0.817 1.774 1.45 2.846 1.853 c 1.022 0.397 2.19 0.669 3.9 0.747 c 1.713 0.078 2.261 0.097 6.624 0.097 s 4.911 -0.018 6.624 -0.097 c 1.71 -0.078 2.878 -0.35 3.9 -0.747 c 2.158 -0.834 3.864 -2.541 4.699 -4.699 c 0.397 -1.022 0.669 -2.19 0.747 -3.9 c 0.078 -1.714 0.097 -2.261 0.097 -6.625 S 31.414 10.455 31.336 8.741 z M 28.444 21.858 c -0.071 1.567 -0.333 2.417 -0.553 2.983 c -0.541 1.401 -1.648 2.509 -3.049 3.049 c -0.566 0.22 -1.417 0.482 -2.983 0.553 c -1.694 0.077 -2.202 0.094 -6.492 0.094 c -4.291 0 -4.799 -0.016 -6.492 -0.094 c -1.566 -0.071 -2.417 -0.333 -2.983 -0.553 c -0.698 -0.258 -1.329 -0.668 -1.847 -1.202 c -0.534 -0.518 -0.944 -1.149 -1.202 -1.847 c -0.22 -0.566 -0.482 -1.417 -0.553 -2.983 c -0.077 -1.694 -0.094 -2.202 -0.094 -6.492 s 0.016 -4.798 0.094 -6.492 C 2.359 7.306 2.62 6.456 2.84 5.89 C 3.098 5.192 3.509 4.56 4.042 4.042 C 4.561 3.508 5.192 3.098 5.89 2.84 c 0.566 -0.22 1.417 -0.482 2.983 -0.553 c 1.694 -0.077 2.202 -0.093 6.492 -0.093 h 0 c 4.29 0 4.798 0.016 6.492 0.094 c 1.567 0.071 2.417 0.333 2.983 0.553 c 0.698 0.258 1.329 0.668 1.847 1.202 c 0.534 0.518 0.944 1.15 1.202 1.848 c 0.22 0.566 0.482 1.417 0.553 2.983 c 0.077 1.694 0.094 2.202 0.094 6.492 S 28.521 20.164 28.444 21.858 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
-                            <path d="M 15.365 7.115 c -4.557 0 -8.25 3.694 -8.25 8.25 s 3.694 8.251 8.25 8.251 c 4.557 0 8.251 -3.694 8.251 -8.251 S 19.922 7.115 15.365 7.115 z M 15.365 20.721 c -2.957 0 -5.355 -2.398 -5.355 -5.356 s 2.398 -5.356 5.356 -5.356 c 2.958 0 5.356 2.398 5.356 5.356 S 18.323 20.721 15.365 20.721 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
-                            <path d="M 25.87 6.789 c 0 1.065 -0.863 1.928 -1.928 1.928 c -1.065 0 -1.928 -0.863 -1.928 -1.928 c 0 -1.065 0.863 -1.928 1.928 -1.928 S 25.87 5.724 25.87 6.789 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
-                        </g>
-                    </svg>
-                </div>
-                <span class="social-label">Instagram</span>
-            </a>
-            <a href="https://christinekhomykphotography.zenfoliosite.com/print-shop-1" class="social-link">
-                <div class="social-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="32px" height="32px" viewBox="0 0 256 256" xml:space="preserve">
-                        <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
-                            <path d="M 78.032 0 H 11.968 C 5.369 0 0 5.369 0 11.968 v 51.481 v 14.583 C 0 84.631 5.369 90 11.968 90 h 66.064 C 84.631 90 90 84.631 90 78.032 V 61.644 V 11.968 C 90 5.369 84.631 0 78.032 0 z M 11.968 7 h 66.064 C 80.771 7 83 9.229 83 11.968 v 40.283 L 68.536 35.536 c 0 0 0 0 0 0 c -2.73 -3.153 -7.527 -3.511 -10.69 -0.794 L 32.475 56.505 c -0.157 0.135 -0.324 0.152 -0.442 0.141 c -0.115 -0.01 -0.279 -0.057 -0.41 -0.219 l -5.197 -6.421 c -1.282 -1.584 -3.105 -2.57 -5.133 -2.777 c -2.029 -0.211 -4.013 0.392 -5.59 1.684 L 7 56.051 V 11.968 C 7 9.229 9.229 7 11.968 7 z M 83 78.032 C 83 80.771 80.771 83 78.032 83 H 11.968 C 9.229 83 7 80.771 7 78.032 V 65.105 l 13.141 -10.781 c 0.16 -0.131 0.329 -0.144 0.44 -0.132 c 0.113 0.011 0.274 0.059 0.403 0.218 l 5.197 6.421 c 1.303 1.609 3.156 2.599 5.218 2.786 c 2.058 0.188 4.062 -0.452 5.633 -1.8 l 25.371 -21.763 c 0.246 -0.213 0.624 -0.186 0.84 0.063 L 83 62.947 V 78.032 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/>
-                            <circle cx="26.435000000000002" cy="25.595" r="9.545" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform="  matrix(1 0 0 1 0 0) "/>
-                        </g>
-                    </svg>
-                </div>
-                <span class="social-label">Print Shop</span>
-            </a>
-            <a href="mailto:christine.khomyk@gmail.com" class="social-link">
-                <div class="social-icon">
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="32px" height="32px" viewBox="0 0 256 256" xml:space="preserve">
-<g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
-	<path d="M 80.89 78.772 H 9.11 c -5.023 0 -9.11 -4.087 -9.11 -9.11 V 20.338 c 0 -5.023 4.087 -9.11 9.11 -9.11 h 71.78 c 5.023 0 9.11 4.087 9.11 9.11 v 49.324 C 90 74.686 85.913 78.772 80.89 78.772 z M 9.11 17.228 c -1.715 0 -3.11 1.396 -3.11 3.11 v 49.324 c 0 1.715 1.395 3.11 3.11 3.11 h 71.78 c 1.715 0 3.11 -1.396 3.11 -3.11 V 20.338 c 0 -1.715 -1.396 -3.11 -3.11 -3.11 H 9.11 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/>
-	<path d="M 45 55.427 c -5.408 0 -10.599 -2.292 -14.242 -6.288 L 2.493 18.125 l 4.435 -4.042 l 28.265 31.013 c 2.545 2.792 6.028 4.331 9.807 4.331 c 3.779 0 7.262 -1.538 9.808 -4.331 l 28.266 -31.013 l 4.434 4.042 L 59.241 49.138 C 55.599 53.135 50.408 55.427 45 55.427 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(1 0 0 1 0 0) " stroke-linecap="round"/>
-	<rect x="-0.96" y="57.16" rx="0" ry="0" width="38.98" height="6" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(0.7053 -0.7089 0.7089 0.7053 -37.1881 30.8639) "/>
-	<rect x="68.47" y="40.67" rx="0" ry="0" width="6" height="38.98" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #D4A76A; fill-rule: nonzero; opacity: 1;" transform=" matrix(0.709 -0.7053 0.7053 0.709 -21.628 67.9146) "/>
-</g>
-</svg>
-                </div>
-                <span class="social-label">Contact</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
+<footer>
         <p>© 2026 Christine Khomyk Wildlife Photography. All rights reserved.</p>
     </footer>
+
+<script>
+var dismissed = false;
+
+function selectCollection(id, panel) {
+    if(dismissed) return;
+    dismissed = true;
+    panel.classList.add("expanding");
+    setTimeout(function() {
+        var target = document.getElementById(id);
+        if(target) target.scrollIntoView({behavior:"instant"});
+        var t = document.getElementById("triptych");
+        t.classList.add("dismissed");
+        document.getElementById("tp-hint").classList.add("hidden");
+        document.body.classList.remove("triptych-active");
+        setTimeout(function() {
+            t.style.display = "none";
+            document.getElementById("mini-nav").classList.add("show");
+            updateActive(id);
+        }, 700);
+    }, 300);
+}
+
+function updateActive(activeId) {
+    document.querySelectorAll(".mini-nav a").forEach(function(a) {
+        a.classList.toggle("active", a.dataset.section === activeId);
+    });
+}
+
+window.addEventListener("scroll", function() {
+    if(!dismissed) return;
+    var scrollY = window.scrollY + 100;
+    var current = "";
+    ["lands-of-the-rising-wild","where-humanity-began","eye-to-eye"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if(el && scrollY >= el.offsetTop) current = id;
+    });
+    if(current) updateActive(current);
+});
+
+window.addEventListener("DOMContentLoaded", function() {
+    if(window.location.hash) {
+        var id = window.location.hash.slice(1);
+        dismissed = true;
+        document.getElementById("triptych").style.display = "none";
+        document.getElementById("tp-hint").style.display = "none";
+        document.body.classList.remove("triptych-active");
+        document.getElementById("mini-nav").classList.add("show");
+        setTimeout(function() {
+            var target = document.getElementById(id);
+            if(target) target.scrollIntoView({behavior:"instant"});
+            updateActive(id);
+        }, 50);
+    }
+});
+</script>
+
+<script type="module" src="./src/index.ts"></script>
+
+<script>
+var _lbItems = [], _lbIdx = 0;
+function lbOpen(el) {
+    var section = el.closest('.gallery-grid').parentElement;
+    _lbItems = Array.from(section.querySelectorAll('.gallery-item'));
+    _lbIdx = _lbItems.indexOf(el);
+    lbUpdate();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function lbClose(e) { if(e) e.stopPropagation(); document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
+function lbNav(d, e) { if(e) e.stopPropagation(); _lbIdx = (_lbIdx + d + _lbItems.length) % _lbItems.length; lbUpdate(); }
+function lbUpdate() {
+    var it = _lbItems[_lbIdx];
+    document.getElementById('lb-img').src = it.dataset.src || it.querySelector('img').src;
+    document.getElementById('lb-title').textContent = it.dataset.title || '';
+    document.getElementById('lb-meta').textContent = it.dataset.meta || '';
+    document.getElementById('lb-desc').textContent = it.dataset.description || '';
+    var tech = it.dataset.tech ? it.dataset.tech.split('|') : [];
+    document.getElementById('lb-tech').innerHTML = tech.map(function(t){return '<li>'+t.trim()+'</li>';}).join('');
+    document.querySelector('.lb-tech').style.display = tech.length ? '' : 'none';
+}
+document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') lbClose();
+    if (e.key === 'ArrowLeft') lbNav(-1);
+    if (e.key === 'ArrowRight') lbNav(1);
+});
+</script>
 
 </body>
 </html>
