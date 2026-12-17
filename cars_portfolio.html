@@ -18,6 +18,7 @@ body.triptych-active {
 
 .triptych-overlay {
   position:fixed;inset:0;z-index:2000;
+  background:#0A0E1A;
   display:flex;
   transition:opacity .7s ease,transform .7s ease;
 }
@@ -35,6 +36,7 @@ body.triptych-active .overlay {
 .tp {
   position:relative;height:100%;flex:1;overflow:hidden;
   cursor:pointer;
+  background:#0A0E1A;
   transition:flex .75s cubic-bezier(.77,0,.175,1);
   border-right:1px solid rgba(255,98,0,.15);
 }
@@ -58,7 +60,7 @@ body.triptych-active .overlay {
 .tp-3::before{background-image:url('/Fiat3.jpg');}
 .tp-1::after,.tp-2::after,.tp-3::after{
   content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(to bottom,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0.6) 100%);
+  background:linear-gradient(to bottom,rgba(10,14,26,0.5) 0%,rgba(10,14,26,0.75) 100%);
 }
 .tp-ghost,.tp-content{position:relative;z-index:2;}
 
@@ -75,8 +77,8 @@ body.triptych-active .overlay {
   text-align:center;padding:2rem;
 }
 .tp-index {
-  font-size:.46rem;letter-spacing:.5em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:1.2rem;
+  font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.2rem;text-shadow:0 1px 8px rgba(0,0,0,.7);
   opacity:0;transform:translateY(8px);
   transition:opacity .45s,transform .45s;transition-delay:.05s;
 }
@@ -92,15 +94,16 @@ body.triptych-active .overlay {
 }
 .tp-sub {
   font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;
-  font-size:clamp(.8rem,1.4vw,1.1rem);color:rgba(244,240,236,.45);
-  max-width:280px;line-height:1.6;
+  font-size:clamp(1.05rem,1.8vw,1.5rem);color:rgba(244,240,236,.95);
+  text-shadow:0 1px 12px rgba(0,0,0,.7);
+  max-width:340px;line-height:1.5;
   opacity:0;transform:translateY(8px);
   transition:opacity .4s .2s,transform .4s .2s;
 }
 .tp-cta {
   margin-top:1.8rem;
   display:inline-flex;align-items:center;gap:.9rem;
-  font-size:.5rem;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);
+  font-size:.66rem;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);
   opacity:0;transform:translateY(8px);
   transition:opacity .4s .25s,transform .4s .25s;
 }
@@ -112,13 +115,13 @@ body.triptych-active .overlay {
   position:absolute;bottom:3.5rem;left:0;right:0;text-align:center;
   font-family:"Cormorant Garamond",serif;font-weight:200;
   font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.05em;
-  color:rgba(244,240,236,.3);transition:opacity .35s;
+  color:rgba(244,240,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.8);transition:opacity .35s;
 }
 .tp:hover .tp-idle {opacity:0;}
 .tp-hint {
   position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
   font-size:.42rem;letter-spacing:.42em;text-transform:uppercase;
-  color:rgba(84,96,112,.5);z-index:2001;pointer-events:none;
+  color:rgba(244,240,236,.7);z-index:2001;pointer-events:none;
   transition:opacity .4s;
 }
 .triptych-overlay:has(.tp:hover) ~ .tp-hint {opacity:0;}
@@ -303,55 +306,55 @@ body.triptych-active .overlay {
   </div>
   <div class="gallery-container"><div class="gallery-grid">
             <div class="gallery-item"
-                 data-title="Silver Phantom"
+                 data-title="The Dial"
                  data-meta="ROLLS-ROYCE &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A close look at the rotary controller on a Rolls-Royce centre console, polished metal and chrome set against soft teal leather. Even the smallest controls are finished like jewellery."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/RR3.jpg" alt="Silver Phantom">
+                <img src="/RR3.jpg" alt="The Dial">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="The Wraith"
+                 data-title="Cabin Controls"
                  data-meta="ROLLS-ROYCE &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Climate dials and switches in a Rolls-Royce cabin, lit in deep blue. I wanted to show how much care goes into the parts you only touch for a second."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/RR4.jpg" alt="The Wraith">
+                <img src="/RR4.jpg" alt="Cabin Controls">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Granturismo"
+                 data-title="Red Trident"
                  data-meta="MASERATI &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The Maserati trident glowing against a red-lit panel, covered in beads of water. The rain made the badge look like it was carved out of the dark."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Mazerati2.jpg" alt="Granturismo">
+                <img src="/Mazerati2.jpg" alt="Red Trident">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="In The Detail"
+                 data-title="Three Ports"
                  data-meta="MASERATI &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The three vents on the side of a Maserati wing, wet and glinting against black paint. It&#x27;s a tiny detail, but it&#x27;s one people recognise straight away."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Mazerati3.jpg" alt="In The Detail">
+                <img src="/Mazerati3.jpg" alt="Three Ports">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Pure Line"
+                 data-title="Rain on Black"
                  data-meta="MASERATI &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A dark Maserati wheel with raindrops still sitting on the tyre and bodywork. Dark car, dark wheel, and just enough light to pick out the spokes."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Mazerati4.jpg" alt="Pure Line">
+                <img src="/Mazerati4.jpg" alt="Rain on Black">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="At Rest"
                  data-meta="MASERATI &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The Maserati trident under a scatter of water droplets, still and quiet. It&#x27;s a calm shot of a car that&#x27;s usually anything but."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/Mazerati5.jpg" alt="At Rest">
                 <div class="hover-overlay"><span>View</span></div>
@@ -359,53 +362,53 @@ body.triptych-active .overlay {
             <div class="gallery-item"
                  data-title="Artura"
                  data-meta="MCLAREN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="An orange McLaren Artura with its doors raised, parked in a showroom. The colour is so loud that the whole car looks ready to move even when it&#x27;s standing still."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/McLaren6.jpg" alt="Artura">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Carbon & Speed"
+                 data-title="Orange Caliper"
                  data-meta="MCLAREN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A black wheel on a McLaren with a bright orange brake caliper behind the spokes. The drilled disc and the caliper are the two details that tell you what this car is built for."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/McLaren1.jpg" alt="Carbon & Speed">
+                <img src="/McLaren1.jpg" alt="Orange Caliper">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="The Orange"
+                 data-title="Orange Stitching"
                  data-meta="MCLAREN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The cockpit of a McLaren, with orange stitching running through the black leather around the controls. I shot it from a tilted angle to follow the lines of the console."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/McLaren2.jpg" alt="The Orange">
+                <img src="/McLaren2.jpg" alt="Orange Stitching">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Grey Matter"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The rear wheel arch of a matt grey Aston Martin, with the wheel and tyre filling the lower half of the frame. The satin paint takes the light very differently from gloss."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/AMgrey1.jpg" alt="Grey Matter">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Silhouette"
+                 data-title="Front and Centre"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A matt grey Aston Martin on a blue floor with other cars in the background. I stayed low so the front of the car dominates the frame."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/AMgrey2.jpg" alt="Silhouette">
+                <img src="/AMgrey2.jpg" alt="Front and Centre">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Storm Grey"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A grey Aston Martin shot from a low angle inside a big industrial hall. The roof beams and the car&#x27;s dark grille give the picture a heavy, moody feel."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/AMgrey5.jpg" alt="Storm Grey">
                 <div class="hover-overlay"><span>View</span></div>
@@ -413,64 +416,64 @@ body.triptych-active .overlay {
             <div class="gallery-item"
                  data-title="British Steel"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A grey Aston Martin from behind, parked on a blue floor with a large hall behind it. Pulling back made the car feel small and the space feel big."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/AMgrey6.jpg" alt="British Steel">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="The DB"
+                 data-title="Orange Reflections"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The centre console of an Aston Martin with orange leather and warm reflections across the glass. I like how the colours blur together while the buttons stay sharp."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/AM10.jpg" alt="The DB">
+                <img src="/AM10.jpg" alt="Orange Reflections">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Vantage"
+                 data-title="Wings"
                  data-meta="ASTON MARTIN &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The Aston Martin wings on a dark bonnet, dusted with tiny orange specks of light. A small badge, but it says a lot about the car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/AM3.jpg" alt="Vantage">
+                <img src="/AM3.jpg" alt="Wings">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Spirit of Ecstasy"
                  data-meta="ROLLS-ROYCE &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The Spirit of Ecstasy on a Rolls-Royce bonnet, with the RR badge on the grille underneath. The dark background made the figure stand out."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/RR2.jpg" alt="Spirit of Ecstasy">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Yellow Caliper"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A Lamborghini wheel with a bright yellow brake caliper, shot up close. The sharp spokes and drilled disc show how serious the brakes are."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h10.jpg" alt="Spa 24h">
+                <img src="/Spa24h10.jpg" alt="Yellow Caliper">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Blue Thunder"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The Lamborghini badge on a deep blue wing, with the shape of the panel running diagonally through the frame. Simple, and it didn&#x27;t need anything else."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/Spa24h15.jpg" alt="Blue Thunder">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Huracan STO"
+                 data-title="Blue Vents"
                  data-meta="LAMBORGHINI &bull; Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Close-up of the bodywork on a blue Lamborghini Huracán STO, with its vents and a pattern of small white shapes across the surface. I was after the sculpted shapes rather than the whole car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/LamboHuracanSTO1.jpg" alt="Huracan STO">
+                <img src="/LamboHuracanSTO1.jpg" alt="Blue Vents">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
   </div></div>
@@ -488,64 +491,64 @@ body.triptych-active .overlay {
   
   <div class="gallery-container"><div class="gallery-grid">
             <div class="gallery-item"
-                 data-title="Shicane"
+                 data-title="The Chicane"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A Red Bull Formula 1 car turning through a chicane at Spa-Francorchamps, with the sponsor boards behind it. I left plenty of space around the car to show how the track curves."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Shicane.jpg" alt="Shicane">
+                <img src="/Shicane.jpg" alt="The Chicane">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Kemmel Straight"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The view over the grandstands and down to the track on the Kemmel Straight, with two cars coming through the corner. It shows the crowd and the circuit together."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/Kemmel1.jpg" alt="Kemmel Straight">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Mercedes"
+                 data-title="Past the DHL Wall"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A Mercedes Formula 1 car running past the yellow and red DHL wall at Spa. The bright wall and green grass make the dark car stand out."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Merc1.jpg" alt="Mercedes">
+                <img src="/Merc1.jpg" alt="Past the DHL Wall">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Crash"
+                 data-title="Recovery"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Marshals in orange overalls recover a green Formula 1 car beside the barrier, with a loader lifting. It&#x27;s not the glamorous side of racing, but it&#x27;s part of every race weekend."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Crash.jpg" alt="Crash">
+                <img src="/Crash.jpg" alt="Recovery">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Marbles"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A red and orange GT car at speed on the Spa kerbs, with rubber marbles scattered across the track in front. The line of red and yellow paint leads the eye to the car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h1.jpg" alt="Spa 24h">
+                <img src="/Spa24h1.jpg" alt="Marbles">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Through the Fence"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="An AMG race car seen from above through the catch fence. The fence adds a layer of lines over the car, as if you were watching in secret."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h2.jpg" alt="Spa 24h">
+                <img src="/Spa24h2.jpg" alt="Through the Fence">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
                  data-title="Kimi"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Kimi in the paddock crowd, smiling and greeting fans. I liked the relaxed moment away from the cars and cameras."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/Kimi1.jpg" alt="Kimi">
                 <div class="hover-overlay"><span>View</span></div>
@@ -553,115 +556,114 @@ body.triptych-active .overlay {
             <div class="gallery-item"
                  data-title="Ollie"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Ollie in Haas colours, smiling among the people around him in the paddock. A friendly moment in a busy day."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
                 <img src="/Ollie1.jpg" alt="Ollie">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Command Centre"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The cockpit of a GT race car, with a yellow steering wheel full of buttons and a red push-to-start handle beside it. Everything the driver needs is within reach."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h3.jpg" alt="Spa 24h">
+                <img src="/Spa24h3.jpg" alt="Command Centre">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Pit Lane Pause"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The pit lane seen from above, with crews standing around GT cars on the red-and-white painted lane. Looking down from above gave me the full layout in one frame."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h4.jpg" alt="Spa 24h">
+                <img src="/Spa24h4.jpg" alt="Pit Lane Pause">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Gauges and Paddle"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The instrument cluster of a Lamborghini with the orange gear paddle in the foreground. I shot it at an angle so the dials sit behind the paddle."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h8.jpg" alt="Spa 24h">
+                <img src="/Spa24h8.jpg" alt="Gauges and Paddle">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Inside the Garage"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Race cars in a team&#x27;s garage with bright overhead lights and cables on the floor. It&#x27;s the quiet space where the work happens between sessions."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h17.jpg" alt="Spa 24h">
+                <img src="/Spa24h17.jpg" alt="Inside the Garage">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Waiting for the Driver"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A helmet resting on a race seat with its harness hanging loose. The car is ready, and so is everything else, so all that&#x27;s missing is the driver."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h5.jpg" alt="Spa 24h">
+                <img src="/Spa24h5.jpg" alt="Waiting for the Driver">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Pink Trident"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A pink and purple Maserati race car on display in front of a bright blue wall. The colours are loud, and the car looks even sharper against the tiled floor."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h6.jpg" alt="Spa 24h">
+                <img src="/Spa24h6.jpg" alt="Pink Trident">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Tiger Stripes"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A Porsche in orange tiger-stripe livery under the Porsche hospitality area. I used a wide angle to include the rest of the space around it."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h7.jpg" alt="Spa 24h">
+                <img src="/Spa24h7.jpg" alt="Tiger Stripes">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Roll Cage"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="Looking into a race car through the open door, with the steel roll cage, steering wheel and a racing seat in view. Everything you see is there for speed or for safety."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h9.jpg" alt="Spa 24h">
+                <img src="/Spa24h9.jpg" alt="Roll Cage">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Red Bull from Above"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A blue AMG race car in Red Bull colours, seen from above in the pit lane. From above, the livery looks like a pattern in itself."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h11.jpg" alt="Spa 24h">
+                <img src="/Spa24h11.jpg" alt="Red Bull from Above">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Pink and Yellow"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A pink and yellow Lamborghini race car rolling slowly through the paddock, with the team truck behind it. Bright liveries are hard to miss, even in a crowded paddock."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h13.jpg" alt="Spa 24h">
+                <img src="/Spa24h13.jpg" alt="Pink and Yellow">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Spa 24h"
+                 data-title="Head On"
                  data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="An orange sports car coming straight at the camera across the kerbs at Spa. The red and yellow paint on the track gives the car a bright stage."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Spa24h16.jpg" alt="Spa 24h">
+                <img src="/Spa24h16.jpg" alt="Head On">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
   </div></div>
 </section>
 
-<section class="gallery-section" id="living-legends">
 <section class="gallery-section" id="living-legends">
   <div class="section-header">
     <div class="sh-left">
@@ -674,30 +676,30 @@ body.triptych-active .overlay {
   
   <div class="gallery-container"><div class="gallery-grid">
             <div class="gallery-item"
-                 data-title="Mercedes Classic"
+                 data-title="Wood and Chrome"
                  data-meta="Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The wooden steering wheel and chrome-ringed dials inside a vintage Mercedes. Everything is hand-made and warm, a complete contrast to a modern cockpit."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Merc2.jpg" alt="Mercedes Classic">
+                <img src="/Merc2.jpg" alt="Wood and Chrome">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Fiat"
+                 data-title="Balilla"
                  data-meta="Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="The front of a red vintage Fiat Balilla, with its chrome grille and round headlamp. Cars like this have a character that new ones don&#x27;t."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Fiat3.jpg" alt="Fiat">
+                <img src="/Fiat3.jpg" alt="Balilla">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
             <div class="gallery-item"
-                 data-title="Porsche"
+                 data-title="Old Town Speedster"
                  data-meta="Europe • 2025"
-                 data-description="Edit this description to describe the shot — location, light conditions, what drew you to this angle."
-                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L|Settings TBC"
+                 data-description="A classic Porsche roadster parked in front of an ornate old building, shot from inside the cockpit. The leather seats and the thin steering wheel lead the eye out to the street."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
                  onclick="openLightbox(this)">
-                <img src="/Porsche2.jpg" alt="Porsche">
+                <img src="/Porsche2.jpg" alt="Old Town Speedster">
                 <div class="hover-overlay"><span>View</span></div>
             </div>
   </div></div>
