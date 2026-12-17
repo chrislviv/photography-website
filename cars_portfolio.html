@@ -133,22 +133,22 @@ body.triptych-active .overlay {
   background:rgba(10,14,26,.97);
   border-bottom:1px solid rgba(255,98,0,.12);
   display:flex;align-items:center;justify-content:center;gap:3rem;
-  height:44px;
-  opacity:0;transform:translateY(-44px);
+  height:48px;
+  opacity:0;transform:translateY(-48px);
   transition:opacity .5s ease,transform .5s ease;
   pointer-events:none;
 }
 .mini-nav.show {opacity:1;transform:translateY(0);pointer-events:auto;}
 .mini-nav a {
-  font-size:.48rem;font-weight:400;letter-spacing:.35em;text-transform:uppercase;
-  color:rgba(244,240,236,.45);text-decoration:none;transition:color .2s;
+  font-size:.9rem;font-weight:400;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(244,240,236,.9);text-decoration:none;transition:color .2s;white-space:nowrap;
 }
 .mini-nav a:hover,
 .mini-nav a.active {color:var(--accent);}
 
 /* ── SECTION HEADERS ── */
 .gallery-section:first-of-type {
-  padding-top:112px; /* nav(68) + mini-nav(44) */
+  padding-top:116px; /* nav(68) + mini-nav(48) */
 }
 .section-header {
   padding:4rem 5%;
@@ -157,14 +157,14 @@ body.triptych-active .overlay {
   display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;
   border-top:1px solid rgba(255,98,0,.08);
 }
-.sh-left .sh-label {font-size:.46rem;letter-spacing:.52em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+.sh-left .sh-label {font-size:.7rem;letter-spacing:.52em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
 .sh-left .sh-title {font-family:"Cormorant Garamond",serif;font-weight:200;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.9;letter-spacing:-.02em;}
-.sh-left .sh-sub {font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;font-size:1rem;color:rgba(244,240,236,.38);margin-top:.6rem;}
+.sh-left .sh-sub {font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;font-size:1.3rem;color:rgba(244,240,236,.88);margin-top:.6rem;}
 .sh-right .sh-num {font-family:"Cormorant Garamond",serif;font-weight:200;font-size:5rem;color:rgba(255,98,0,.07);line-height:1;}
 
 @media(max-width:768px) {
-  .mini-nav {gap:1.5rem;}
-  .mini-nav a {font-size:.4rem;}
+  .mini-nav {gap:1rem;}
+  .mini-nav a {font-size:.68rem;letter-spacing:.5px;}
   .section-header {padding:3rem 5%;}
 }
 </style>
