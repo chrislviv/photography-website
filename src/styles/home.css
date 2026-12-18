@@ -1,7 +1,6 @@
-
-        /* Main Page Hero Section - 3 Images with Single Scroll-Away Text */
+/* Main Page Hero Section - 3 Images with Single Scroll-Away Text */
         .hero-section {
-            /* margin-top: 48px; */
+            margin-top: 48px;
             position: relative;
         }
         
@@ -37,15 +36,15 @@
 }
 
         .hero-slide:nth-child(1) .hero-background {
-            background-image: url('/CloudedLeopardBetweenTrees.jpg');
+            background-image: url('/LeoFace.jpg');
         }
         
         .hero-slide:nth-child(2) .hero-background {
-            background-image: url('/SquirrelMonkeyWithBaby.jpg');
+            background-image: url('/PigTailMacaqueBabyScratching.jpg');
         }
         
         .hero-slide:nth-child(3) .hero-background {
-            background-image: url('/RingTailLemurSitting.jpg');
+            background-image: url('/RingTailedLemurSitting.jpg');
         }
         
         /* Text overlay that slides away on scroll */
@@ -257,7 +256,7 @@
     }
 }
 
-/* Mobile: scroll-triggered effect */
+/* Touch devices: overlay always visible */
 @media (hover: none) or (pointer: coarse) {
     .gallery-item img {
         animation: scrollScale linear forwards;
@@ -265,10 +264,11 @@
         animation-range: entry 25% entry 75%;
     }
     
-    .gallery-overlay {
-        animation: scrollSlide linear forwards;
-        animation-timeline: view();
-        animation-range: entry 25% entry 100%;
+    .gallery-overlay,
+    .gallery-item .gallery-overlay {
+        transform: translateY(0) !important;
+        opacity: 1 !important;
+        visibility: visible !important;
     }
 }
 
@@ -297,13 +297,11 @@
             letter-spacing: 1px;
         }
         
-      
-
        /* Responsive Design */
         @media (max-width: 1024px) {
             
             .hero-content h1 {
-                font-size: 3.5rem;
+                font-size: 6rem;
             }
             
             .hero-content .subtitle {
@@ -319,7 +317,7 @@
         @media (max-width: 768px) {
             
             .hero-content h1 {
-                font-size: 2.5rem;
+                font-size: 5rem;
                 letter-spacing: 2px;
             }
             
@@ -348,3 +346,7 @@
                 gap: 2rem;
             }
         }
+
+@media (max-width:768px){
+  .hero-content h1{font-size:clamp(2.6rem,11vw,5rem) !important;letter-spacing:1px;max-width:100%;overflow-wrap:break-word;}
+}

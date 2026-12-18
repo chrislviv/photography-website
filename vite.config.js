@@ -2,17 +2,24 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   build: {
+    rootDir: "./src",
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
       input: {
+        // Root
         main: 'index.html',
-        aboutEquipment: 'aboutEquipment.html',
-        aboutPhotographer: 'aboutPhotographer.html',
-        portfolio: 'portfolio.html',
-        portfolio2: 'portfolio2.html',
-        contact: 'contact.html',
-        expeditions: 'expeditions.html'
+        // Wildlife
+        wildlifeHome: 'wildlife_index.html',
+        wildlifeAbout: 'wildlife_about.html',
+        wildlifePortfolio: 'wildlife_portfolio.html',
+        wildlifeContact: 'wildlife_contact.html',
+        wildlifeExpeditions: 'wildlife_expeditions.html',
+        // Cars
+        carsHome: 'cars_index.html',
+        carsAbout: 'cars_about.html',
+        carsPortfolio: 'cars_portfolio.html',
+        carsContact: 'cars_contact.html',
       }
     }
   }

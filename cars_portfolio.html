@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Christine Khomyk Automotive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;1,200&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./cars_src/styles/cars-styles.css">
+<link rel="stylesheet" href="./cars_src/styles/cars-portfolio.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+/* ── TRIPTYCH — exact copy of concept 3 ── */
+body.triptych-active {
+  overflow:hidden;
+}
+
+.triptych-overlay {
+  position:fixed;inset:0;z-index:2000;
+  background:#0A0E1A;
+  display:flex;
+  transition:opacity .7s ease,transform .7s ease;
+}
+.triptych-overlay.dismissed {
+  opacity:0;transform:scale(1.03);pointer-events:none;
+}
+
+/* Hide nav while triptych is active */
+body.triptych-active nav,
+body.triptych-active .hamburger,
+body.triptych-active .overlay {
+  display:none !important;
+}
+
+.tp {
+  position:relative;height:100%;flex:1;overflow:hidden;
+  cursor:pointer;
+  background:#0A0E1A;
+  transition:flex .75s cubic-bezier(.77,0,.175,1);
+  border-right:1px solid rgba(255,98,0,.15);
+}
+.tp:last-child {border-right:none;}
+.tp:hover {flex:1.7;}
+.triptych-overlay:has(.tp:hover) .tp:not(:hover) {flex:0.65;}
+.triptych-overlay:has(.tp.expanding) .tp:not(.expanding) {
+  flex:0 !important;opacity:0;transition:flex .4s ease,opacity .3s ease;
+}
+.tp.expanding {flex:1 !important;}
+
+.tp-1,.tp-2,.tp-3{position:relative;}
+.tp-1::before,.tp-2::before,.tp-3::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  transition:transform .75s cubic-bezier(.77,0,.175,1);
+}
+.tp:hover::before{transform:scale(1.04);}
+.tp-1::before{background-image:url('/Mazerati5.jpg');}
+.tp-2::before{background-image:url('/Shicane.jpg');}
+.tp-3::before{background-image:url('/Fiat3.jpg');}
+.tp-1::after,.tp-2::after,.tp-3::after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(10,14,26,0.5) 0%,rgba(10,14,26,0.75) 100%);
+}
+.tp-ghost,.tp-content{position:relative;z-index:2;}
+
+.tp-ghost {
+  position:absolute;font-family:"Cormorant Garamond",serif;font-weight:200;
+  font-size:clamp(14rem,22vw,20rem);
+  color:rgba(255,98,0,.035);line-height:1;letter-spacing:-.06em;
+  pointer-events:none;user-select:none;
+  top:45%;transform:translateY(-50%);right:-.08em;
+}
+.tp-content {
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+}
+.tp-index {
+  font-size:.62rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.2rem;text-shadow:0 1px 8px rgba(0,0,0,.7);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .45s,transform .45s;transition-delay:.05s;
+}
+.tp-title {
+  font-family:"Cormorant Garamond",serif;font-weight:200;
+  font-size:clamp(2.5rem,5vw,5.5rem);line-height:.9;letter-spacing:-.03em;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .45s .1s,transform .45s .1s;
+}
+.tp-rule {
+  width:1px;height:0;background:var(--accent);margin:1.5rem auto;
+  transition:height .45s .15s;
+}
+.tp-sub {
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;
+  font-size:clamp(1.05rem,1.8vw,1.5rem);color:rgba(244,240,236,.95);
+  text-shadow:0 1px 12px rgba(0,0,0,.7);
+  max-width:340px;line-height:1.5;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .2s,transform .4s .2s;
+}
+.tp-cta {
+  margin-top:1.8rem;
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-size:.66rem;letter-spacing:.38em;text-transform:uppercase;color:var(--accent);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .25s,transform .4s .25s;
+}
+.tp-cta .ln {width:28px;height:1px;background:var(--accent);position:relative;transition:width .3s;}
+.tp-cta .ln::after {content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);}
+.tp:hover .tp-index,.tp:hover .tp-title,.tp:hover .tp-sub,.tp:hover .tp-cta {opacity:1;transform:translateY(0);}
+.tp:hover .tp-rule {height:44px;}
+.tp-idle {
+  position:absolute;bottom:3.5rem;left:0;right:0;text-align:center;
+  font-family:"Cormorant Garamond",serif;font-weight:200;
+  font-size:clamp(1.2rem,2.5vw,2rem);letter-spacing:.05em;
+  color:rgba(244,240,236,.85);text-shadow:0 1px 12px rgba(0,0,0,.8);transition:opacity .35s;
+}
+.tp:hover .tp-idle {opacity:0;}
+.tp-hint {
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-size:.42rem;letter-spacing:.42em;text-transform:uppercase;
+  color:rgba(244,240,236,.7);z-index:2001;pointer-events:none;
+  transition:opacity .4s;
+}
+.triptych-overlay:has(.tp:hover) ~ .tp-hint {opacity:0;}
+.tp-hint.hidden {opacity:0;}
+
+/* ── MINI NAV ── */
+.mini-nav {
+  position:fixed;top:68px;left:0;right:0;z-index:90;
+  background:rgba(10,14,26,.97);
+  border-bottom:1px solid rgba(255,98,0,.12);
+  display:flex;align-items:center;justify-content:center;gap:3rem;
+  height:48px;
+  opacity:0;transform:translateY(-48px);
+  transition:opacity .5s ease,transform .5s ease;
+  pointer-events:none;
+}
+.mini-nav.show {opacity:1;transform:translateY(0);pointer-events:auto;}
+.mini-nav a {
+  font-size:.9rem;font-weight:400;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(244,240,236,.9);text-decoration:none;transition:color .2s;white-space:nowrap;
+}
+.mini-nav a:hover,
+.mini-nav a.active {color:var(--accent);}
+
+/* ── SECTION HEADERS ── */
+.gallery-section:first-of-type {
+  padding-top:116px; /* nav(68) + mini-nav(48) */
+}
+.section-header {
+  padding:4rem 5%;
+  border-bottom:1px solid rgba(255,98,0,.06);
+  background:var(--s1);
+  display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+  border-top:1px solid rgba(255,98,0,.08);
+}
+.sh-left .sh-label {font-size:.7rem;letter-spacing:.52em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+.sh-left .sh-title {font-family:"Cormorant Garamond",serif;font-weight:200;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.9;letter-spacing:-.02em;}
+.sh-left .sh-sub {font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:200;font-size:1.3rem;color:rgba(244,240,236,.88);margin-top:.6rem;}
+.sh-right .sh-num {font-family:"Cormorant Garamond",serif;font-weight:200;font-size:5rem;color:rgba(255,98,0,.07);line-height:1;}
+
+@media(max-width:768px) {
+  .mini-nav {gap:1rem;}
+  .mini-nav a {font-size:.68rem;letter-spacing:.5px;}
+  .section-header {padding:3rem 5%;}
+}
+</style>
+</head>
+<body class="triptych-active">
+
+<!-- TRIPTYCH -->
+<div class="triptych-overlay" id="triptych">
+  <div class="tp tp-1" onclick="selectCollection('engineered-obsession',this)">
+    <div class="tp-ghost">I</div>
+    <div class="tp-content">
+      <div class="tp-index">Collection 01</div>
+      <h2 class="tp-title">Engineered<br>Obsession</h2>
+      <div class="tp-rule"></div>
+      <p class="tp-sub">Supercars and hypercars — where engineering transcends function.</p>
+      <span class="tp-cta">Enter <span class="ln"></span></span>
+    </div>
+    <div class="tp-idle">Engineered Obsession</div>
+  </div>
+  <div class="tp tp-2" onclick="selectCollection('on-the-limit',this)">
+    <div class="tp-ghost">II</div>
+    <div class="tp-content">
+      <div class="tp-index">Collection 02</div>
+      <h2 class="tp-title">On The<br>Limit</h2>
+      <div class="tp-rule"></div>
+      <p class="tp-sub">Racing and motorsport — pushed beyond what seems possible.</p>
+      <span class="tp-cta">Enter <span class="ln"></span></span>
+    </div>
+    <div class="tp-idle">On The Limit</div>
+  </div>
+  <div class="tp tp-3" onclick="selectCollection('living-legends',this)">
+    <div class="tp-ghost">III</div>
+    <div class="tp-content">
+      <div class="tp-index">Collection 03</div>
+      <h2 class="tp-title">Living<br>Legends</h2>
+      <div class="tp-rule"></div>
+      <p class="tp-sub">Classic cars — the stories only time can write into a machine.</p>
+      <span class="tp-cta">Enter <span class="ln"></span></span>
+    </div>
+    <div class="tp-idle">Living Legends</div>
+  </div>
+</div>
+<div class="tp-hint" id="tp-hint">Hover to explore</div>
+
+<!-- NAV -->
+<input type="checkbox" id="nav-toggle">
+<label class="hamburger" for="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+<label class="overlay" for="nav-toggle"></label>
+<aside class="nav-drawer">
+  <a href="./cars_index.html">Home</a>
+  <div class="has-dropdown-mobile">
+    <input type="checkbox" id="dm-about">
+    <div class="dropdown-header">
+      <a href="./cars_about.html">About</a>
+      <label for="dm-about" class="dropdown-arrow">&#x25BE;</label>
+    </div>
+    <div class="dropdown-mobile">
+      <a href="./cars_about.html#photographer">The Photographer</a><br>
+      <a href="./cars_about.html#equipment">The Equipment</a>
+    </div>
+  </div>
+  <div class="has-dropdown-mobile">
+    <input type="checkbox" id="dm-portfolio">
+    <div class="dropdown-header">
+      <a href="./cars_portfolio.html">Portfolio</a>
+      <label for="dm-portfolio" class="dropdown-arrow">&#x25BE;</label>
+    </div>
+    <div class="dropdown-mobile">
+      <a href="#engineered-obsession">Engineered Obsession</a><br>
+      <a href="#on-the-limit">On The Limit</a><br>
+      <a href="#living-legends">Living Legends</a>
+    </div>
+  </div>
+  <a href="./cars_contact.html">Contact</a>
+  <a href="./wildlife_index.html">Wildlife</a>
+  <a href="https://instagram.com/christinekhomyk.wild" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="22px" height="22px" viewBox="0 0 256 256" xml:space="preserve">
+            <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
+                <path d="M 31.336 8.741 c -0.078 -1.71 -0.35 -2.878 -0.747 -3.9 c -0.403 -1.072 -1.036 -2.043 -1.853 -2.846 c -0.802 -0.817 -1.774 -1.45 -2.846 -1.854 c -1.022 -0.397 -2.19 -0.668 -3.9 -0.746 c -1.713 -0.078 -2.261 -0.097 -6.624 -0.097 s -4.911 0.019 -6.624 0.097 c -1.71 0.078 -2.878 0.35 -3.9 0.747 C 3.769 0.546 2.798 1.178 1.996 1.996 c -0.817 0.802 -1.45 1.773 -1.854 2.846 c -0.397 1.022 -0.668 2.19 -0.746 3.9 c -0.079 1.714 -0.097 2.261 -0.097 6.625 c 0 4.364 0.019 4.911 0.097 6.625 c 0.078 1.71 0.35 2.878 0.747 3.9 c 0.403 1.072 1.036 2.043 1.853 2.846 c 0.802 0.817 1.774 1.45 2.846 1.853 c 1.022 0.397 2.19 0.669 3.9 0.747 c 1.713 0.078 2.261 0.097 6.624 0.097 s 4.911 -0.018 6.624 -0.097 c 1.71 -0.078 2.878 -0.35 3.9 -0.747 c 2.158 -0.834 3.864 -2.541 4.699 -4.699 c 0.397 -1.022 0.669 -2.19 0.747 -3.9 c 0.078 -1.714 0.097 -2.261 0.097 -6.625 S 31.414 10.455 31.336 8.741 z M 28.444 21.858 c -0.071 1.567 -0.333 2.417 -0.553 2.983 c -0.541 1.401 -1.648 2.509 -3.049 3.049 c -0.566 0.22 -1.417 0.482 -2.983 0.553 c -1.694 0.077 -2.202 0.094 -6.492 0.094 c -4.291 0 -4.799 -0.016 -6.492 -0.094 c -1.566 -0.071 -2.417 -0.333 -2.983 -0.553 c -0.698 -0.258 -1.329 -0.668 -1.847 -1.202 c -0.534 -0.518 -0.944 -1.149 -1.202 -1.847 c -0.22 -0.566 -0.482 -1.417 -0.553 -2.983 c -0.077 -1.694 -0.094 -2.202 -0.094 -6.492 s 0.016 -4.798 0.094 -6.492 C 2.359 7.306 2.62 6.456 2.84 5.89 C 3.098 5.192 3.509 4.56 4.042 4.042 C 4.561 3.508 5.192 3.098 5.89 2.84 c 0.566 -0.22 1.417 -0.482 2.983 -0.553 c 1.694 -0.077 2.202 -0.093 6.492 -0.093 h 0 c 4.29 0 4.798 0.016 6.492 0.094 c 1.567 0.071 2.417 0.333 2.983 0.553 c 0.698 0.258 1.329 0.668 1.847 1.202 c 0.534 0.518 0.944 1.15 1.202 1.848 c 0.22 0.566 0.482 1.417 0.553 2.983 c 0.077 1.694 0.094 2.202 0.094 6.492 S 28.521 20.164 28.444 21.858 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #FF6200; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+                <path d="M 15.365 7.115 c -4.557 0 -8.25 3.694 -8.25 8.25 s 3.694 8.251 8.25 8.251 c 4.557 0 8.251 -3.694 8.251 -8.251 S 19.922 7.115 15.365 7.115 z M 15.365 20.721 c -2.957 0 -5.355 -2.398 -5.355 -5.356 s 2.398 -5.356 5.356 -5.356 c 2.958 0 5.356 2.398 5.356 5.356 S 18.323 20.721 15.365 20.721 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #FF6200; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+                <path d="M 25.87 6.789 c 0 1.065 -0.863 1.928 -1.928 1.928 c -1.065 0 -1.928 -0.863 -1.928 -1.928 c 0 -1.065 0.863 -1.928 1.928 -1.928 S 25.87 5.724 25.87 6.789 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #FF6200; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+            </g>
+        </svg>
+    </a>
+</aside>
+<nav>
+  <div class="nav-container">
+    <a href="./cars_index.html" class="logo">Christine Khomyk</a>
+    <ul class="nav-links">
+      <li><a href="./cars_index.html">Home</a></li>
+      <li class="nav-item">
+        <a href="./cars_about.html" class="dropdown-toggle">About</a>
+        <div class="dropdown-backdrop-dark"></div>
+        <div class="dropdown-menu-dark">
+          <a href="./cars_about.html#photographer">The Photographer</a>
+          <a href="./cars_about.html#equipment">The Equipment</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="./cars_portfolio.html" class="dropdown-toggle active">Portfolio</a>
+        <div class="dropdown-backdrop-dark"></div>
+        <div class="dropdown-menu-dark">
+          <a href="#engineered-obsession">Engineered Obsession</a>
+          <a href="#on-the-limit">On The Limit</a>
+          <a href="#living-legends">Living Legends</a>
+        </div>
+      </li>
+      <li><a href="./cars_contact.html">Contact</a></li>
+      <li><a href="./wildlife_index.html" class="nav-switch">Wildlife</a></li>
+      <li><a href="https://instagram.com/christinekhomyk.wild" target="_blank" class="nav-social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="22px" height="22px" viewBox="0 0 256 256" xml:space="preserve">
+                            <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #F4F0EC; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
+                                <path d="M 31.336 8.741 c -0.078 -1.71 -0.35 -2.878 -0.747 -3.9 c -0.403 -1.072 -1.036 -2.043 -1.853 -2.846 c -0.802 -0.817 -1.774 -1.45 -2.846 -1.854 c -1.022 -0.397 -2.19 -0.668 -3.9 -0.746 c -1.713 -0.078 -2.261 -0.097 -6.624 -0.097 s -4.911 0.019 -6.624 0.097 c -1.71 0.078 -2.878 0.35 -3.9 0.747 C 3.769 0.546 2.798 1.178 1.996 1.996 c -0.817 0.802 -1.45 1.773 -1.854 2.846 c -0.397 1.022 -0.668 2.19 -0.746 3.9 c -0.079 1.714 -0.097 2.261 -0.097 6.625 c 0 4.364 0.019 4.911 0.097 6.625 c 0.078 1.71 0.35 2.878 0.747 3.9 c 0.403 1.072 1.036 2.043 1.853 2.846 c 0.802 0.817 1.774 1.45 2.846 1.853 c 1.022 0.397 2.19 0.669 3.9 0.747 c 1.713 0.078 2.261 0.097 6.624 0.097 s 4.911 -0.018 6.624 -0.097 c 1.71 -0.078 2.878 -0.35 3.9 -0.747 c 2.158 -0.834 3.864 -2.541 4.699 -4.699 c 0.397 -1.022 0.669 -2.19 0.747 -3.9 c 0.078 -1.714 0.097 -2.261 0.097 -6.625 S 31.414 10.455 31.336 8.741 z M 28.444 21.858 c -0.071 1.567 -0.333 2.417 -0.553 2.983 c -0.541 1.401 -1.648 2.509 -3.049 3.049 c -0.566 0.22 -1.417 0.482 -2.983 0.553 c -1.694 0.077 -2.202 0.094 -6.492 0.094 c -4.291 0 -4.799 -0.016 -6.492 -0.094 c -1.566 -0.071 -2.417 -0.333 -2.983 -0.553 c -0.698 -0.258 -1.329 -0.668 -1.847 -1.202 c -0.534 -0.518 -0.944 -1.149 -1.202 -1.847 c -0.22 -0.566 -0.482 -1.417 -0.553 -2.983 c -0.077 -1.694 -0.094 -2.202 -0.094 -6.492 s 0.016 -4.798 0.094 -6.492 C 2.359 7.306 2.62 6.456 2.84 5.89 C 3.098 5.192 3.509 4.56 4.042 4.042 C 4.561 3.508 5.192 3.098 5.89 2.84 c 0.566 -0.22 1.417 -0.482 2.983 -0.553 c 1.694 -0.077 2.202 -0.093 6.492 -0.093 h 0 c 4.29 0 4.798 0.016 6.492 0.094 c 1.567 0.071 2.417 0.333 2.983 0.553 c 0.698 0.258 1.329 0.668 1.847 1.202 c 0.534 0.518 0.944 1.15 1.202 1.848 c 0.22 0.566 0.482 1.417 0.553 2.983 c 0.077 1.694 0.094 2.202 0.094 6.492 S 28.521 20.164 28.444 21.858 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #F4F0EC; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+                                <path d="M 15.365 7.115 c -4.557 0 -8.25 3.694 -8.25 8.25 s 3.694 8.251 8.25 8.251 c 4.557 0 8.251 -3.694 8.251 -8.251 S 19.922 7.115 15.365 7.115 z M 15.365 20.721 c -2.957 0 -5.355 -2.398 -5.355 -5.356 s 2.398 -5.356 5.356 -5.356 c 2.958 0 5.356 2.398 5.356 5.356 S 18.323 20.721 15.365 20.721 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #F4F0EC; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+                                <path d="M 25.87 6.789 c 0 1.065 -0.863 1.928 -1.928 1.928 c -1.065 0 -1.928 -0.863 -1.928 -1.928 c 0 -1.065 0.863 -1.928 1.928 -1.928 S 25.87 5.724 25.87 6.789 z" style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: #F4F0EC; fill-rule: nonzero; opacity: 1;" transform=" matrix(2.8008 0 0 2.8008 1.9639999999999986 1.9639999999999702) " stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- MINI NAV -->
+<div class="mini-nav" id="mini-nav">
+  <a href="#engineered-obsession" data-section="engineered-obsession">Engineered Obsession</a>
+  <a href="#on-the-limit" data-section="on-the-limit">On The Limit</a>
+  <a href="#living-legends" data-section="living-legends">Living Legends</a>
+</div>
+
+<!-- GALLERIES -->
+<section class="gallery-section" id="engineered-obsession">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="sh-label">Collection 01 — Supercar &amp; Hypercar</div>
+      <h2 class="sh-title">Engineered Obsession</h2>
+      <p class="sh-sub">Where engineering transcends function and becomes pure sculpture.</p>
+    </div>
+    <div class="sh-right"><div class="sh-num">I</div></div>
+  </div>
+  <div class="gallery-container"><div class="gallery-grid">
+            <div class="gallery-item"
+                 data-title="The Dial"
+                 data-meta="ROLLS-ROYCE &bull; Europe • 2025"
+                 data-description="A close look at the rotary controller on a Rolls-Royce centre console, polished metal and chrome set against soft teal leather. Even the smallest controls are finished like jewellery."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/RR3.jpg" alt="The Dial">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Cabin Controls"
+                 data-meta="ROLLS-ROYCE &bull; Europe • 2025"
+                 data-description="Climate dials and switches in a Rolls-Royce cabin, lit in deep blue. I wanted to show how much care goes into the parts you only touch for a second."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/RR4.jpg" alt="Cabin Controls">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Red Trident"
+                 data-meta="MASERATI &bull; Europe • 2025"
+                 data-description="The Maserati trident glowing against a red-lit panel, covered in beads of water. The rain made the badge look like it was carved out of the dark."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Mazerati2.jpg" alt="Red Trident">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Three Ports"
+                 data-meta="MASERATI &bull; Europe • 2025"
+                 data-description="The three vents on the side of a Maserati wing, wet and glinting against black paint. It&#x27;s a tiny detail, but it&#x27;s one people recognise straight away."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Mazerati3.jpg" alt="Three Ports">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Rain on Black"
+                 data-meta="MASERATI &bull; Europe • 2025"
+                 data-description="A dark Maserati wheel with raindrops still sitting on the tyre and bodywork. Dark car, dark wheel, and just enough light to pick out the spokes."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Mazerati4.jpg" alt="Rain on Black">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="At Rest"
+                 data-meta="MASERATI &bull; Europe • 2025"
+                 data-description="The Maserati trident under a scatter of water droplets, still and quiet. It&#x27;s a calm shot of a car that&#x27;s usually anything but."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Mazerati5.jpg" alt="At Rest">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Artura"
+                 data-meta="MCLAREN &bull; Europe • 2025"
+                 data-description="An orange McLaren Artura with its doors raised, parked in a showroom. The colour is so loud that the whole car looks ready to move even when it&#x27;s standing still."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/McLaren6.jpg" alt="Artura">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Orange Caliper"
+                 data-meta="MCLAREN &bull; Europe • 2025"
+                 data-description="A black wheel on a McLaren with a bright orange brake caliper behind the spokes. The drilled disc and the caliper are the two details that tell you what this car is built for."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/McLaren1.jpg" alt="Orange Caliper">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Orange Stitching"
+                 data-meta="MCLAREN &bull; Europe • 2025"
+                 data-description="The cockpit of a McLaren, with orange stitching running through the black leather around the controls. I shot it from a tilted angle to follow the lines of the console."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/McLaren2.jpg" alt="Orange Stitching">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Grey Matter"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="The rear wheel arch of a matt grey Aston Martin, with the wheel and tyre filling the lower half of the frame. The satin paint takes the light very differently from gloss."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AMgrey1.jpg" alt="Grey Matter">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Front and Centre"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="A matt grey Aston Martin on a blue floor with other cars in the background. I stayed low so the front of the car dominates the frame."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AMgrey2.jpg" alt="Front and Centre">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Storm Grey"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="A grey Aston Martin shot from a low angle inside a big industrial hall. The roof beams and the car&#x27;s dark grille give the picture a heavy, moody feel."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AMgrey5.jpg" alt="Storm Grey">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="British Steel"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="A grey Aston Martin from behind, parked on a blue floor with a large hall behind it. Pulling back made the car feel small and the space feel big."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AMgrey6.jpg" alt="British Steel">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Orange Reflections"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="The centre console of an Aston Martin with orange leather and warm reflections across the glass. I like how the colours blur together while the buttons stay sharp."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AM10.jpg" alt="Orange Reflections">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Wings"
+                 data-meta="ASTON MARTIN &bull; Europe • 2025"
+                 data-description="The Aston Martin wings on a dark bonnet, dusted with tiny orange specks of light. A small badge, but it says a lot about the car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/AM3.jpg" alt="Wings">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Spirit of Ecstasy"
+                 data-meta="ROLLS-ROYCE &bull; Europe • 2025"
+                 data-description="The Spirit of Ecstasy on a Rolls-Royce bonnet, with the RR badge on the grille underneath. The dark background made the figure stand out."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/RR2.jpg" alt="Spirit of Ecstasy">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Yellow Caliper"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A Lamborghini wheel with a bright yellow brake caliper, shot up close. The sharp spokes and drilled disc show how serious the brakes are."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h10.jpg" alt="Yellow Caliper">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Blue Thunder"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="The Lamborghini badge on a deep blue wing, with the shape of the panel running diagonally through the frame. Simple, and it didn&#x27;t need anything else."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h15.jpg" alt="Blue Thunder">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Blue Vents"
+                 data-meta="LAMBORGHINI &bull; Europe • 2025"
+                 data-description="Close-up of the bodywork on a blue Lamborghini Huracán STO, with its vents and a pattern of small white shapes across the surface. I was after the sculpted shapes rather than the whole car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/LamboHuracanSTO1.jpg" alt="Blue Vents">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+  </div></div>
+</section>
+
+<section class="gallery-section" id="on-the-limit">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="sh-label">Collection 02 — Racing &amp; Motorsport</div>
+      <h2 class="sh-title">On The Limit</h2>
+      <p class="sh-sub">Machines and drivers pushed beyond what seems possible.</p>
+    </div>
+    <div class="sh-right"><div class="sh-num">II</div></div>
+  </div>
+  
+  <div class="gallery-container"><div class="gallery-grid">
+            <div class="gallery-item"
+                 data-title="The Chicane"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A Red Bull Formula 1 car turning through a chicane at Spa-Francorchamps, with the sponsor boards behind it. I left plenty of space around the car to show how the track curves."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Shicane.jpg" alt="The Chicane">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Kemmel Straight"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="The view over the grandstands and down to the track on the Kemmel Straight, with two cars coming through the corner. It shows the crowd and the circuit together."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Kemmel1.jpg" alt="Kemmel Straight">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Past the DHL Wall"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A Mercedes Formula 1 car running past the yellow and red DHL wall at Spa. The bright wall and green grass make the dark car stand out."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Merc1.jpg" alt="Past the DHL Wall">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Recovery"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="Marshals in orange overalls recover a green Formula 1 car beside the barrier, with a loader lifting. It&#x27;s not the glamorous side of racing, but it&#x27;s part of every race weekend."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Crash.jpg" alt="Recovery">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Marbles"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A red and orange GT car at speed on the Spa kerbs, with rubber marbles scattered across the track in front. The line of red and yellow paint leads the eye to the car."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h1.jpg" alt="Marbles">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Through the Fence"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="An AMG race car seen from above through the catch fence. The fence adds a layer of lines over the car, as if you were watching in secret."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h2.jpg" alt="Through the Fence">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Kimi"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="Kimi in the paddock crowd, smiling and greeting fans. I liked the relaxed moment away from the cars and cameras."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Kimi1.jpg" alt="Kimi">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Ollie"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="Ollie in Haas colours, smiling among the people around him in the paddock. A friendly moment in a busy day."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Ollie1.jpg" alt="Ollie">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Command Centre"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="The cockpit of a GT race car, with a yellow steering wheel full of buttons and a red push-to-start handle beside it. Everything the driver needs is within reach."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h3.jpg" alt="Command Centre">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Pit Lane Pause"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="The pit lane seen from above, with crews standing around GT cars on the red-and-white painted lane. Looking down from above gave me the full layout in one frame."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h4.jpg" alt="Pit Lane Pause">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Gauges and Paddle"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="The instrument cluster of a Lamborghini with the orange gear paddle in the foreground. I shot it at an angle so the dials sit behind the paddle."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h8.jpg" alt="Gauges and Paddle">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Inside the Garage"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="Race cars in a team&#x27;s garage with bright overhead lights and cables on the floor. It&#x27;s the quiet space where the work happens between sessions."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h17.jpg" alt="Inside the Garage">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Waiting for the Driver"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A helmet resting on a race seat with its harness hanging loose. The car is ready, and so is everything else, so all that&#x27;s missing is the driver."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h5.jpg" alt="Waiting for the Driver">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Pink Trident"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A pink and purple Maserati race car on display in front of a bright blue wall. The colours are loud, and the car looks even sharper against the tiled floor."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h6.jpg" alt="Pink Trident">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Tiger Stripes"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A Porsche in orange tiger-stripe livery under the Porsche hospitality area. I used a wide angle to include the rest of the space around it."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h7.jpg" alt="Tiger Stripes">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Roll Cage"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="Looking into a race car through the open door, with the steel roll cage, steering wheel and a racing seat in view. Everything you see is there for speed or for safety."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h9.jpg" alt="Roll Cage">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Red Bull from Above"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A blue AMG race car in Red Bull colours, seen from above in the pit lane. From above, the livery looks like a pattern in itself."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h11.jpg" alt="Red Bull from Above">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Pink and Yellow"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="A pink and yellow Lamborghini race car rolling slowly through the paddock, with the team truck behind it. Bright liveries are hard to miss, even in a crowded paddock."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h13.jpg" alt="Pink and Yellow">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Head On"
+                 data-meta="SPA-FRANCORCHAMPS &bull; Belgium • 2025"
+                 data-description="An orange sports car coming straight at the camera across the kerbs at Spa. The red and yellow paint on the track gives the car a bright stage."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Spa24h16.jpg" alt="Head On">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+  </div></div>
+</section>
+
+<section class="gallery-section" id="living-legends">
+  <div class="section-header">
+    <div class="sh-left">
+      <div class="sh-label">Collection 03 — Classic &amp; Vintage</div>
+      <h2 class="sh-title">Living Legends</h2>
+      <p class="sh-sub">Patina, heritage, and the stories only time can write into a machine.</p>
+    </div>
+    <div class="sh-right"><div class="sh-num">III</div></div>
+  </div>
+  
+  <div class="gallery-container"><div class="gallery-grid">
+            <div class="gallery-item"
+                 data-title="Wood and Chrome"
+                 data-meta="Europe • 2025"
+                 data-description="The wooden steering wheel and chrome-ringed dials inside a vintage Mercedes. Everything is hand-made and warm, a complete contrast to a modern cockpit."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Merc2.jpg" alt="Wood and Chrome">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Balilla"
+                 data-meta="Europe • 2025"
+                 data-description="The front of a red vintage Fiat Balilla, with its chrome grille and round headlamp. Cars like this have a character that new ones don&#x27;t."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Fiat3.jpg" alt="Balilla">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item"
+                 data-title="Old Town Speedster"
+                 data-meta="Europe • 2025"
+                 data-description="A classic Porsche roadster parked in front of an ornate old building, shot from inside the cockpit. The leather seats and the thin steering wheel lead the eye out to the street."
+                 data-tech="Canon R5 Mark II|RF 70-200mm f/2.8L"
+                 onclick="openLightbox(this)">
+                <img src="/Porsche2.jpg" alt="Old Town Speedster">
+                <div class="hover-overlay"><span>View</span></div>
+            </div>
+  </div></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-close" onclick="closeLightbox(event)">&times;</div>
+  <div class="lightbox-prev" onclick="navigateLightbox(-1,event)">&#8249;</div>
+  <div class="lightbox-next" onclick="navigateLightbox(1,event)">&#8250;</div>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <div class="lightbox-image"><img id="lightbox-img" src="" alt=""></div>
+    <div class="lightbox-info">
+      <h2 id="lightbox-title"></h2>
+      <p class="lightbox-meta" id="lightbox-meta"></p>
+      <p class="lightbox-description" id="lightbox-description"></p>
+      <div class="lightbox-details"><h3>Technical Details</h3><ul id="lightbox-tech"></ul></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>&copy; 2026 Christine Khomyk Automotive Photography. All rights reserved.</p></footer>
+
+<script>
+var dismissed = false;
+
+function selectCollection(id, panel) {
+  if(dismissed) return;
+  dismissed = true;
+  panel.classList.add("expanding");
+  setTimeout(function() {
+    // Scroll to target before fade
+    var target = document.getElementById(id);
+    if(target) target.scrollIntoView({behavior:"instant"});
+    // Fade out triptych
+    var t = document.getElementById("triptych");
+    t.classList.add("dismissed");
+    document.getElementById("tp-hint").classList.add("hidden");
+    document.body.classList.remove("triptych-active");
+    setTimeout(function() {
+      t.style.display = "none";
+      var mn = document.getElementById("mini-nav");
+      mn.classList.add("show");
+      // Set active mini-nav
+      updateActive(id);
+    }, 700);
+  }, 300);
+}
+
+function updateActive(activeId) {
+  document.querySelectorAll(".mini-nav a").forEach(function(a) {
+    a.classList.toggle("active", a.dataset.section === activeId);
+  });
+}
+
+// Scroll-based active state
+window.addEventListener("scroll", function() {
+  if(!dismissed) return;
+  var scrollY = window.scrollY + 130;
+  var current = "";
+  ["engineered-obsession","on-the-limit","living-legends"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if(el && scrollY >= el.offsetTop) current = id;
+  });
+  if(current) updateActive(current);
+});
+
+// Hash on load — skip triptych
+window.addEventListener("DOMContentLoaded", function() {
+  if(window.location.hash) {
+    var id = window.location.hash.slice(1);
+    dismissed = true;
+    document.getElementById("triptych").style.display = "none";
+    document.getElementById("tp-hint").style.display = "none";
+    document.body.classList.remove("triptych-active");
+    document.getElementById("mini-nav").classList.add("show");
+    setTimeout(function() {
+      var target = document.getElementById(id);
+      if(target) target.scrollIntoView({behavior:"instant"});
+      updateActive(id);
+    }, 50);
+  }
+});
+
+// Lightbox
+var _items=[],_idx=0;
+function openLightbox(el){
+  _items=Array.from(el.closest(".gallery-section").querySelectorAll(".gallery-item"));
+  _idx=_items.indexOf(el);
+  _upd();
+  document.getElementById("lightbox").classList.add("active");
+  document.body.style.overflow="hidden";
+}
+function closeLightbox(e){if(e)e.stopPropagation();document.getElementById("lightbox").classList.remove("active");document.body.style.overflow="";}
+function navigateLightbox(d,e){if(e)e.stopPropagation();_idx=(_idx+d+_items.length)%_items.length;_upd();}
+function _upd(){
+  var it=_items[_idx];
+  var img=it.querySelector("img");
+  document.getElementById("lightbox-img").src=img?img.src:"";
+  document.getElementById("lightbox-title").textContent=it.dataset.title||"";
+  document.getElementById("lightbox-meta").textContent=it.dataset.meta||"";
+  document.getElementById("lightbox-description").textContent=it.dataset.description||"";
+  var tech=it.dataset.tech?it.dataset.tech.split("|"):[];
+  document.getElementById("lightbox-tech").innerHTML=tech.map(function(t){return"<li>"+t.trim()+"</li>";}).join("");
+}
+document.addEventListener("keydown",function(e){
+  if(!document.getElementById("lightbox").classList.contains("active"))return;
+  if(e.key==="Escape")closeLightbox();
+  if(e.key==="ArrowLeft")navigateLightbox(-1);
+  if(e.key==="ArrowRight")navigateLightbox(1);
+});
+</script>
+<script type="module" src="./cars_src/index.ts"></script>
+</body>
+</html>
