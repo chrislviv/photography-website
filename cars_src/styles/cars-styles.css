@@ -200,3 +200,17 @@ footer p,.footer-links a,.social-label,cite{font-size:.85rem !important;}
 .card-title{font-size:2rem !important;}
 footer p,.footer-links a,.social-label{color:rgba(244,240,236,.78) !important;}
 .hover-overlay span{font-size:.85rem !important;}
+
+/* ══ MOBILE MENU / LOGO — identical on both sites ══ */
+@media (max-width:1024px){
+  .nav-drawer > a,.nav-drawer .has-dropdown-mobile > label,.nav-drawer .dropdown-header > a{font-size:1rem !important;letter-spacing:2px !important;text-transform:uppercase !important;}
+  .nav-drawer .dropdown-mobile a{font-size:.9rem !important;letter-spacing:1px !important;}
+}
+@media (max-width:768px){
+  .logo{font-size:1.15rem !important;letter-spacing:1px !important;white-space:nowrap;}
+}
+
+@media (max-width:768px){
+  .section-title{font-size:2rem !important;}
+  .social-name{font-size:.85rem !important;}
+}
