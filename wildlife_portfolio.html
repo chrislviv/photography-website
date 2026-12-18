@@ -172,6 +172,15 @@
             .lightbox-prev,.lightbox-next{display:none;}
             .lightbox-close{top:1rem;right:1rem;}
         }
+        @media (max-width:1024px) and (orientation:landscape) and (max-height:520px){
+            .triptych-overlay{flex-direction:row;}
+            .tp,.tp:hover,.triptych-overlay:has(.tp:hover) .tp:not(:hover){border-bottom:none;border-right:1px solid rgba(212,167,106,.25);}
+            .tp:last-child{border-right:none;}
+            .tp .tp-title{font-size:clamp(1.3rem,3.6vw,2rem);}
+            .tp .tp-index{font-size:.7rem;margin-bottom:.4rem;}
+            .tp .tp-cta{margin-top:.5rem;font-size:.7rem;}
+            .tp .tp-content{padding:.5rem;}
+        }
         @media (max-width:768px){
             .mini-nav{justify-content:flex-start;gap:1.6rem;padding:0 1rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
             .mini-nav::-webkit-scrollbar{display:none;}
