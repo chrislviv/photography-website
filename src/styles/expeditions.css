@@ -558,3 +558,7 @@ footer p {
         height: 260px;
     }
 }
+
+@media (max-width:1024px){
+  .side-chimp{width:calc(100% + 10vw) !important;max-width:none !important;margin-left:-5vw;}
+}
