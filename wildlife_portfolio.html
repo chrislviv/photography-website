@@ -150,6 +150,33 @@
         /* Gallery items need cursor */
         .gallery-item{cursor:pointer;}
 
+        /* ── MOBILE / TABLET ── */
+        @media (max-width:1024px){
+            .triptych-overlay{flex-direction:column;}
+            .tp,.tp:hover,.triptych-overlay:has(.tp:hover) .tp:not(:hover){flex:1 !important;border-right:none;border-bottom:1px solid rgba(212,167,106,.25);}
+            .tp .tp-index,.tp .tp-title,.tp .tp-cta{opacity:1 !important;transform:none !important;}
+            .tp .tp-sub,.tp .tp-rule,.tp-ghost{display:none;}
+            .tp .tp-content{padding:1rem;}
+            .tp .tp-title{font-size:clamp(2rem,8vw,3rem);}
+            .tp .tp-index{font-size:.8rem;margin-bottom:.6rem;}
+            .tp .tp-cta{margin-top:.8rem;font-size:.8rem;}
+            .tp-idle{display:none;}
+            .tp-hint{display:none;}
+            .lightbox-overlay{padding:4.5rem 1rem 2rem;align-items:flex-start !important;}
+            .lightbox-inner{flex-direction:column;gap:1.5rem;align-items:stretch;}
+            .lightbox-img-wrap{flex:none;width:100%;}
+            .lightbox-img-wrap img{max-height:65vh;}
+            .lightbox-info{flex:none;}
+            .lightbox-info h2{font-size:2rem;}
+            .lb-meta{font-size:.8rem;}.lb-desc{font-size:1rem;}.lb-tech li{font-size:.9rem;}
+            .lightbox-prev,.lightbox-next{display:none;}
+            .lightbox-close{top:1rem;right:1rem;}
+        }
+        @media (max-width:768px){
+            .mini-nav{justify-content:flex-start;gap:1.6rem;padding:0 1rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+            .mini-nav::-webkit-scrollbar{display:none;}
+            .mini-nav a{font-size:.8rem;letter-spacing:.1em;white-space:nowrap;flex:0 0 auto;}
+        }
         </style>
 </head>
 <body class="triptych-active">
@@ -240,7 +267,7 @@
                 <a href="./wildlife_contact.html#mentoring">Photography Mentoring</a>
             </div>
     </div>
-    <a href="./cars_index.html">&#x2197; Automotive</a>
+    <a href="./cars_index.html">Automotive</a>
     <a href="https://instagram.com/christinekhomyk.wild" target="_blank">
         <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="22px" height="22px" viewBox="0 0 256 256" xml:space="preserve">
             <g style="stroke: none; stroke-width: 0; stroke-dasharray: none; stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;" transform="translate(1.4065934065934016 1.4065934065934016) scale(2.81 2.81)">
