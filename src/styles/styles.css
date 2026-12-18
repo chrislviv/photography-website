@@ -618,3 +618,17 @@
             font-size: 0.75rem !important;
         }
     }
+
+/* ══ UNIFIED TYPE SCALE (matches automotive site) ══
+   labels .8rem · footer/social .85rem · switch link & buttons .9rem */
+.nav-switch-wildlife{font-size:.9rem !important;}
+.tp-hint{font-size:.8rem !important;}
+.tp-idle{font-size:.85rem !important;}
+.portfolio-section-label{font-size:.8rem !important;}
+.wc-num,.wc-tag,.stat-label,.section-label,.day-number,.day-location{font-size:.8rem !important;}
+.wc-card-link,.wc-social-name{font-size:.85rem !important;}
+.wc-social-val{font-size:1.05rem !important;}
+.wc-contact-left h2{font-size:clamp(2.4rem,4.5vw,3.5rem) !important;}
+.wc-contact-left p{font-size:1.15rem !important;}
+.day-location{color:#8a6d4a !important;}
+.wc-tag{color:#7a5230 !important;}
