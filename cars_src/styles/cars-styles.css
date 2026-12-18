@@ -186,3 +186,17 @@ nav{
 #dm-portfolio:checked ~ .dropdown-header .dropdown-arrow{
   transform:rotate(180deg);
 }
+
+/* ══ UNIFIED TYPE SCALE (matches wildlife site) ══
+   labels .8rem · footer/social .85rem · switch link & buttons .9rem */
+.hero-eyebrow,.page-hero-label,.hero-label,.ed-label,.section-sub-label,.sh-label,
+.section-divider-label,.card-num,.social-name,.gear-category,.tag,.wwm-sub,
+.ticker-item,.tp-hint,.scroll-down span,.pg-ov p{font-size:.8rem !important;}
+footer p,.footer-links a,.social-label,cite{font-size:.85rem !important;}
+.hero-cta,.btn-outline{font-size:.9rem !important;}
+.split-content h3{font-size:2rem !important;}
+.gear-card h3{font-size:1.8rem !important;}
+.section-title{font-size:2.5rem !important;}
+.card-title{font-size:2rem !important;}
+footer p,.footer-links a,.social-label{color:rgba(244,240,236,.78) !important;}
+.hover-overlay span{font-size:.85rem !important;}
